@@ -13920,7 +13920,7 @@ if (!WID) {   /* Krok 184: úvodná obrazovka – raz za spustenie, asi 3 s, ťu
 }
 if (SMOOTH) document.body.classList.add('aoe');
 if (SMOOTH && !LOWFX) document.body.classList.add('smooth');
-$('stepTxt').textContent = (NEW ? 'Nová hra' : DUCHDEMO ? 'Dev World · skúška ducha' : 'Dev World') + ' · Krok 197';
+$('stepTxt').textContent = (NEW ? 'Nová hra' : DUCHDEMO ? 'Dev World · skúška ducha' : 'Dev World') + ' · Krok 202';
 if (DUCHDEMO) setTimeout(() => toast('Skúška ducha: scénka príde o 5 s a potom vždy 25 s po skončení.'), 1500);
 $('cfgVer').textContent = $('stepTxt').textContent + ' · mapa 80 × 80';
 requestAnimationFrame(() => setTimeout(() => { sprLoad().then(() => {   // najprv sa vykreslí loading, až potom sa začne ťažké načítavanie
