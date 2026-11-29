@@ -1363,3 +1363,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 173 – UI ďalej od okrajov iPhonu
 - iOS Safari (iOS 26) rozmazáva obsah pod stavovým riadkom. Na telefóne `.tb` padding-top 22 px + safe area (predtým 4 px).
 - Spodná lišta: padding-bottom 3 px + 35 % safe area (predtým 5 px + celá safe area).
+
+
+## Krok 174 – Čitateľnejšie úlohy
+- Telefón: `.qstrip` písmo 12 px (predtým 16 px), cieľ `.qg` 13 px, kapitola `.qch` 10 px. Šírka karty 190 px bez zmeny.
