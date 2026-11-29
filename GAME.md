@@ -1407,3 +1407,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 182 – Dym, vietor a iskry
 - `WIND` (sila, smer) sa mení každých 15–40 s, plynulo. `puff` dym sa otáča, rastie a ide s vetrom, v daždi nižšie.
 - `embers()`: iskry z ohňa na námestí (1 px, ADD), v noci každých 0,09 s, cez deň 0,28 s, len keď je oheň vo výreze kamery.
+
+
+## Krok 183 – Kôň už nestojí v budove
+- Príčina: `horseInit` bežal skôr, než sa nakreslili budovy, a chaty (HOUSES) nemajú políčka v `objectTiles`. Teraz beží o 1,5 s neskôr a miesto (aj každý krok pri pasení) sa kontroluje aj proti obrysom všetkých veľkých obrázkov na mape, dvoru, chatám a stavbám.
