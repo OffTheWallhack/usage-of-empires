@@ -1411,3 +1411,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 183 – Kôň už nestojí v budove
 - Príčina: `horseInit` bežal skôr, než sa nakreslili budovy, a chaty (HOUSES) nemajú políčka v `objectTiles`. Teraz beží o 1,5 s neskôr a miesto (aj každý krok pri pasení) sa kontroluje aj proti obrysom všetkých veľkých obrázkov na mape, dvoru, chatám a stavbám.
+
+
+## Krok 184 – Úvodná obrazovka
+- `#intro` pred hlavným menu: logo, „vibe coded by Robert Ďurica“, odkaz na durica.si. 3,2 s (pri reduced-motion 2,2 s), ťuk preskočí, raz za reláciu (`sessionStorage uoe-intro`). Pri prvom výbere jazyka sa neukáže, `?nointro` ho vypne.
