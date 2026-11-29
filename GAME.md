@@ -1432,3 +1432,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 188 – Nikto nechodí cez budovy
 - Postavy stoja v `tileTop(x, y)` (stred políčka x−1 na zemi), budovy v `tileTop + (16, 0)`. Obrázok budovy preto zakrýva aj stĺpec `x + w`. `VBLK` (počítadlo) ho blokuje: hlavná budova, chalupy (HOUSES), každá budova v `makeBld` (okrem ciest), pri zbúraní sa uvoľní. Vchod (`bldEnt`) sa počíta až potom.
+
+
+## Krok 189 – Ročné obdobia
+- `SEASON_NOW` podľa mesiaca (dec–feb zima, mar–máj jar, jún–aug leto, sep–nov jeseň), `?obdobie=` na skúšku. Shader mení zelené pixely: jeseň do zlata a hneda, jar sviežejšie, leto teplejšie, zima chladné a tlmené.
+- Na jeseň padá lístie (najviac 14 naraz, s vetrom). Len WebGL.
