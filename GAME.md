@@ -1348,3 +1348,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `KFOOT` (AoE a HD grafika): v dedine má Keeper prefix `k` (pešo, textúry `kF_/kB_` ako v jaskyni), origin 27/30.
 - `mountTex()` kreslí len zviera (`mS/mF/mB_idle0`, `_walk0–3`). `horseInit()` nájde voľné miesto pri `home` Keepera, `horseTick()` – zviera sa každých 5–12 s prejde najviac 1 políčko; miesto má voľné okolie 4×4, rýchlosť 0,45.
 - Ťuk na zviera = toast. Rázcestie a údolie bez zmeny (jazdí).
+
+
+## Krok 171 – Vlastný obrázok drevorubača
+- Náhľad Drevorubača v Stavať (zoznam aj detail) bral `h_log_A` (obytná chalupa). Nový `wchThumb()` kreslí `SPR.b_wchut`, ten istý sprite ako postavená chata.
