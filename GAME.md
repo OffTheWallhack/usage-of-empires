@@ -1331,3 +1331,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 167 – Stavať znova funguje
 - Oprava: komentár `//` za obsluhou Úloh (Krok 166) zakomentoval aj obsluhu tlačidla Stavať, takže sa nič nedialo. Kód je teraz na samostatnom riadku.
+
+
+## Krok 168 – Ostré suroviny (druhá oprava)
+- Príčina rozmazania: `#topbar` aj `.res` vnútri mali `zoom: var(--ui)` (0,85), takže riadok surovín bol na 72 %. Čísla mali efektívne 8,5 px. Teraz `#topbar .res{zoom:1}`, čísla 10 px.
