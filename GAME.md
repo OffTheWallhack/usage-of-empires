@@ -1460,3 +1460,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 194 – Vyšliapané cestičky bez snehu
 - `drawWear`: v zime pokrytie podľa stupňa 0,72 / 0,86 / 0,95 / 1 / 1 (inak 0,16–1), takže aj slabo vyšliapaná cestička je hlina bez snehových bodiek.
+
+
+## Krok 195 – Ročné obdobie v Nastaveniach
+- `#cfgSeason` (Podľa dátumu / Jar / Leto / Jeseň / Zima), uložené v `localStorage uoe-season`, po zmene uloženie hry a obnovenie stránky. `SEASON_NOW` číta najprv `?obdobie=`, potom túto voľbu.
