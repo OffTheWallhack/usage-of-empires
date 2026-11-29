@@ -1398,3 +1398,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 180 – Dážď
 - `rainNow()`: bloky po 1,5 h skutočného času, 20 % šanca, nie v zime. `?rain` zapne dážď hneď.
 - `#rain`: dve vrstvy čiar cez CSS (len transform), pri reduced-motion bez pohybu. `RAIN.k` plynulo stlmí sýtosť, kontrast a slnko v shaderi. `rainSplash()`: čľapky na zemi (scale + alpha, 260 ms).
+
+
+## Krok 181 – Lesklá voda
+- `waterFx()`: zoznam vodných políčok raz, potom odlesky (`wglint`, alpha tam a späť ~0,7 s) len vo výreze kamery, asi 20 za sekundu cez deň, menej v noci a v daždi. Občas krúžok `wring` (1,4 s). Bez LOWFX.
