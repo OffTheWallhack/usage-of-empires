@@ -1367,3 +1367,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 174 – Čitateľnejšie úlohy
 - Telefón: `.qstrip` písmo 12 px (predtým 16 px), cieľ `.qg` 13 px, kapitola `.qch` 10 px. Šírka karty 190 px bez zmeny.
+
+
+## Krok 175 – Hladké 3D nálezy
+- Nový `voxDrawSmooth`: povrchové voxely sa vkladajú ako guľôčky do hĺbkovej mapy (vnútorne najviac 300 px, potom sa zväčší). Normály z okolia v modeli (polomer 2), na obrazovke sa farba aj normály vyhladia medzi bodmi v podobnej hĺbke. Svetlo na pixel: rozptyl, odlesk, okrajové svetlo, tienenie v záhyboch.
+- Maska siluety sa rozmaže a oreže (bez hrboľov), dierky sa vyplnia. Tvary (`voxGen`) bez zmeny. `window.VOX_CUBES = true` vráti staré kocky.
