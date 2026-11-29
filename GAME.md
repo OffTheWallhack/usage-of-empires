@@ -1415,3 +1415,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 184 – Úvodná obrazovka
 - `#intro` pred hlavným menu: logo, „vibe coded by Robert Ďurica“, odkaz na durica.si. 3,2 s (pri reduced-motion 2,2 s), ťuk preskočí, raz za reláciu (`sessionStorage uoe-intro`). Pri prvom výbere jazyka sa neukáže, `?nointro` ho vypne.
+
+
+## Krok 185 – Motýle, svetlušky a vtáky
+- `critters()`: 5 motýľov (deň), 16 svetlušiek (noc, ADD, blikanie), kŕdeľ 5–8 vtákov s tieňom každých 40–110 s. Všetko len vo výreze kamery, keď odletí z výrezu, presunie sa na náhodnú trávu vo výreze. V daždi a pri LOWFX nie.
