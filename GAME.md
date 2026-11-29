@@ -1437,3 +1437,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 189 – Ročné obdobia
 - `SEASON_NOW` podľa mesiaca (dec–feb zima, mar–máj jar, jún–aug leto, sep–nov jeseň), `?obdobie=` na skúšku. Shader mení zelené pixely: jeseň do zlata a hneda, jar sviežejšie, leto teplejšie, zima chladné a tlmené.
 - Na jeseň padá lístie (najviac 14 naraz, s vetrom). Len WebGL.
+
+
+## Krok 190 – Ročné obdobia naozaj
+- `seasonPaint()` raz po načítaní prefarbí zelené pixely v textúrach zeme (`ground*`) a stromov (`tr_*`): jeseň koruny podľa stromu oranžová/červená/žltá (smreky zelené), tráva zlatá; zima sneh na zemi 82–92 %, snehové čiapky na horných okrajoch korún; jar ružové a biele kvety na listnatých stromoch, kvety v tráve. Leto bez zmeny. Nové regióny sa prefarbia pri vzniku. Farebný posun v shaderi zoslabený.
