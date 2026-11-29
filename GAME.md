@@ -1372,3 +1372,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 175 – Hladké 3D nálezy
 - Nový `voxDrawSmooth`: povrchové voxely sa vkladajú ako guľôčky do hĺbkovej mapy (vnútorne najviac 300 px, potom sa zväčší). Normály z okolia v modeli (polomer 2), na obrazovke sa farba aj normály vyhladia medzi bodmi v podobnej hĺbke. Svetlo na pixel: rozptyl, odlesk, okrajové svetlo, tienenie v záhyboch.
 - Maska siluety sa rozmaže a oreže (bez hrboľov), dierky sa vyplnia. Tvary (`voxGen`) bez zmeny. `window.VOX_CUBES = true` vráti staré kocky.
+
+
+## Krok 176 – Nové modely piatich vecí
+- `SDF_ITEMS` (prsten, spona, listok, flasa, kotva): tvary z hladkých funkcií vzdialenosti (guľa, elipsoid, kapsula, prstenec, valec, mäkké spojenie). `sdfModel()` ich vzorkuje v 2–3× hustejšej mriežke (krok 0,3–0,4), normály berie priamo z tvaru, tieň v záhyboch tiež.
+- Renderer počíta s veľkosťou bodu `M.h` a odleskom podľa materiálu `M.spec`. Ostatné veci bez zmeny.
