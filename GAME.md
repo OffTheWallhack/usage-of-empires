@@ -1382,3 +1382,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 177 – Nové modely všetkých vecí
 - Zvyšných 19 vecí v `SDF_ITEMS` (šum `SDF.n`, šesťhranný hranol `SDF.hex`, reťaz kapsúl `SDF.chain`). Lampáš svieti (`emis`).
 - `sdfModel` najprv hrubá mriežka (každý 4. bod), jemne len pri povrchu. Modely sa stavajú na pozadí (`requestIdleCallback`, 6 s po štarte), náhľady v skrýši sa kreslia po jednom.
+
+
+## Krok 178 – Poriadok pri sklade a v zónach
+- `storeFoot()`: po vytvorení obrázka skladu sa pre okolité políčka (nie za skladom) skontroluje, či by postava stála na nepriehľadných pixeloch obrázka. Také políčka idú do `STORE_X` (blokované, patria k skladu – `inStore`, `objTiles('store')`).
+- Postavy a ložiská sa kreslia v `tileTop`, budovy o pol políčka inde. Stred zóny je preto `r.x + w/2 + .5, r.y + d/2 − .5` a obrys zóny počíta s výškou terénu.
+- `plantableAt`: nič sa nevysadí bližšie ako 3 políčka od hlavnej budovy, skladu a budov.
