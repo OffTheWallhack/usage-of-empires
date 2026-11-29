@@ -1474,3 +1474,23 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `tameSpr(im, max)`: pixely jasnejšie ako `max` sa stlmia (g_d_* 150, p_bench 120, p_chest 130).
 - Tráva a kríky (DECO_K) majú tieň `castSh` (okrem kameňov a fľakov).
 - Postavy: kontaktný tieň `shadowC` stále pod nohami (cez deň 55 %), šikmý tieň uhol −38°, výška 0,34, alpha 0,24. Motýle tlmené farby.
+
+
+## Krok 198 – Ostré ikony surovín
+- `resIcon(k)`: ikona v `#resBar` je PNG 12×12 nakreslené z `ICON[k]` (`iconPng`, cache `ICON_PNG`), `image-rendering: pixelated`. SVG zostáva ako záloha.
+- Dlaždice `#resBar .r` bez `transform` a `transition` (aj `.bump`). `pulse(#resBar)` bliká len číslom `b` (opacity), nie celou dlaždicou.
+
+## Krok 199 – Spodné menu až dole
+- Telefón: `padding-bottom` docku = 4 px + 35 % safe area (silnejší selektor, predtým vyhrával `html body.mode-hero .dock` s celou safe area).
+- iOS 26 v appke z plochy: keď stránka siaha pod stavový riadok a je nižšia ako obrazovka, `--iosgap` = rozdiel a dock sa posunie `translate` až na spodok (`html.iosgap`). `?iosgap=62` na skúšku. `--dkh` počíta viditeľnú časť docku (`innerHeight − top`).
+
+## Krok 200 – Lišty vždy navrchu
+- `#topbar` a `#dock` z-index 9000 (pod dialógmi 9490+ a obrazovkami). Telefón: `.full` a `#colP` majú `top: var(--tbh)` a `bottom: var(--dkh)`, takže sú medzi lištami.
+
+## Krok 201 – Úvod s logom
+- `#intro` pri každom otvorení stránky, aj pri prvom spustení pred výberom jazyka. Neukáže sa, keď je to reload do 6 s po `pagehide` (`sessionStorage uoe-leave` – prechod menu ↔ hra). `?nointro` ostáva.
+- Logo v menu, úvode aj načítaní `width: min(64vw, 270px)`. `#load` má `img.llogo` (src z `#title .logo`) namiesto nápisu.
+
+## Krok 202 – Vzhľad podľa loga
+- Farby z loga: kameň `--st1…5`, krv `--bl1/2`, zlato `--au1…3`, tŕne `--thorn` (pixelový pás 24×8, zobrazený 36×12) pod hornou lištou a nad dockom.
+- Telefón: horná lišta, suroviny (zapustené kamenné okienka), tlačidlá, dock (stlačené = krvavá červená, odznaky červené so zlatým lemom), karta úloh, `.full` hlavičky, `.sheet`, `.cfgp`. `--wood` a `--fr` sú kameň, takže sa zmenia aj ďalšie okná. Hlavné menu: Nová hra zlatá v kamennom ráme, ostatné tlačidlá kameň. `#ageBtn.ready` zlatý namiesto zeleného. Úvod a načítanie s tmavočerveným pozadím, zlatý pruh.
