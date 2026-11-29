@@ -1352,3 +1352,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 171 – Vlastný obrázok drevorubača
 - Náhľad Drevorubača v Stavať (zoznam aj detail) bral `h_log_A` (obytná chalupa). Nový `wchThumb()` kreslí `SPR.b_wchut`, ten istý sprite ako postavená chata.
+
+
+## Krok 172 – Krajší kôň
+- Nový `drawHorseV(pose, frame)` – pixelový kôň 36×26 z boku, pózy idle (2), graze (2), walk (4). Textúry `hv_*`, pri HD grafike zväčšené `upTex`.
+- Starý kôň bol zmenšený HD kôň (46×40): zozadu bez hlavy, privysoký, chvost medzi nohami.
+- `horseTick`: režimy graze (6–12 s) / look (2–4 s), smer podľa pohybu na obrazovke. Vlk a medveď ostávajú po starom.
