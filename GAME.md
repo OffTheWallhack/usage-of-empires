@@ -1402,3 +1402,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 181 – Lesklá voda
 - `waterFx()`: zoznam vodných políčok raz, potom odlesky (`wglint`, alpha tam a späť ~0,7 s) len vo výreze kamery, asi 20 za sekundu cez deň, menej v noci a v daždi. Občas krúžok `wring` (1,4 s). Bez LOWFX.
+
+
+## Krok 182 – Dym, vietor a iskry
+- `WIND` (sila, smer) sa mení každých 15–40 s, plynulo. `puff` dym sa otáča, rastie a ide s vetrom, v daždi nižšie.
+- `embers()`: iskry z ohňa na námestí (1 px, ADD), v noci každých 0,09 s, cez deň 0,28 s, len keď je oheň vo výreze kamery.
