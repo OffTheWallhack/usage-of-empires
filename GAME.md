@@ -1468,3 +1468,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 196 – Vzdušnejší svet
 - `VIS`: postavy 0,8 × 0,88 (šírka × výška), budovy (`makeBld`) a chalupy 0,76 × 0,7, hlavná budova 0,82. Zmenšuje sa okolo stredu pôdorysu, svetlá, dym a krídla mlyna cez `visP()`. Políčka a pôdorysy bez zmeny.
+
+
+## Krok 197 – Tlmenejšie farby a tiene
+- `tameSpr(im, max)`: pixely jasnejšie ako `max` sa stlmia (g_d_* 150, p_bench 120, p_chest 130).
+- Tráva a kríky (DECO_K) majú tieň `castSh` (okrem kameňov a fľakov).
+- Postavy: kontaktný tieň `shadowC` stále pod nohami (cez deň 55 %), šikmý tieň uhol −38°, výška 0,34, alpha 0,24. Motýle tlmené farby.
