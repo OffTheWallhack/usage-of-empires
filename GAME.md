@@ -1327,3 +1327,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 166 – Úlohy nad spodnou lištou
 - Telefón: `#achv` dostane `bottom` = výška nad spodnou lištou (prepočet cez `--ui`), `dkQ` prepína otvorenie/zatvorenie a `aria-pressed`. `closeSheets` zavrie aj Úlohy.
+
+
+## Krok 167 – Stavať znova funguje
+- Oprava: komentár `//` za obsluhou Úloh (Krok 166) zakomentoval aj obsluhu tlačidla Stavať, takže sa nič nedialo. Kód je teraz na samostatnom riadku.
