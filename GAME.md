@@ -1464,3 +1464,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 195 – Ročné obdobie v Nastaveniach
 - `#cfgSeason` (Podľa dátumu / Jar / Leto / Jeseň / Zima), uložené v `localStorage uoe-season`, po zmene uloženie hry a obnovenie stránky. `SEASON_NOW` číta najprv `?obdobie=`, potom túto voľbu.
+
+
+## Krok 196 – Vzdušnejší svet
+- `VIS`: postavy 0,8 × 0,88 (šírka × výška), budovy (`makeBld`) a chalupy 0,76 × 0,7, hlavná budova 0,82. Zmenšuje sa okolo stredu pôdorysu, svetlá, dym a krídla mlyna cez `visP()`. Políčka a pôdorysy bez zmeny.
