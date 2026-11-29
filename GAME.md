@@ -1393,3 +1393,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 179 – Svetlo počas dňa
 - `TOD_K` + `todGrade()`: kľúčové hodiny (úsvit 5:36, ráno 7:00, obed 12:30, podvečer 17:12–18:12, súmrak 19:30, 21:00). Plynulý prechod medzi nimi.
 - Shader `GfxFX`: sýtosť, kontrast, tóny v tieňoch a teplé slnko z boku (ráno zľava, večer sprava). Len WebGL, `GFX.tod`.
+
+
+## Krok 180 – Dážď
+- `rainNow()`: bloky po 1,5 h skutočného času, 20 % šanca, nie v zime. `?rain` zapne dážď hneď.
+- `#rain`: dve vrstvy čiar cez CSS (len transform), pri reduced-motion bez pohybu. `RAIN.k` plynulo stlmí sýtosť, kontrast a slnko v shaderi. `rainSplash()`: čľapky na zemi (scale + alpha, 260 ms).
