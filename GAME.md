@@ -1342,3 +1342,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - Karta Keepera: tlačidlo `#cCtl` = Ovládať Keepera / Pustiť Keepera. Pustenie: `setCtrl(false)`, kamera prestane sledovať, na počítači sa zruší výber.
 - Kým ho neovládaš, ťuk na zem iba zruší výber (existujúca podmienka `ctrlNpc()`), WASD na počítači posúva kameru.
 - Jaskyňa a iné miesta (vlastné scény) bez zmeny.
+
+
+## Krok 170 – Keeper zosadol z koňa
+- `KFOOT` (AoE a HD grafika): v dedine má Keeper prefix `k` (pešo, textúry `kF_/kB_` ako v jaskyni), origin 27/30.
+- `mountTex()` kreslí len zviera (`mS/mF/mB_idle0`, `_walk0–3`). `horseInit()` nájde voľné miesto pri `home` Keepera, `horseTick()` – zviera sa každých 5–12 s prejde najviac 1 políčko; miesto má voľné okolie 4×4, rýchlosť 0,45.
+- Ťuk na zviera = toast. Rázcestie a údolie bez zmeny (jazdí).
