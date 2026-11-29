@@ -1441,3 +1441,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 190 – Ročné obdobia naozaj
 - `seasonPaint()` raz po načítaní prefarbí zelené pixely v textúrach zeme (`ground*`) a stromov (`tr_*`): jeseň koruny podľa stromu oranžová/červená/žltá (smreky zelené), tráva zlatá; zima sneh na zemi 82–92 %, snehové čiapky na horných okrajoch korún; jar ružové a biele kvety na listnatých stromoch, kvety v tráve. Leto bez zmeny. Nové regióny sa prefarbia pri vzniku. Farebný posun v shaderi zoslabený.
+
+
+## Krok 191 – Sneh na strechách
+- `snowRoof()`: v každom stĺpci obrázka budovy čiapka 3–5 px od horného okraja a zasnežená horná časť (do 40 % výšky, smerom dole redšie). Budovy `bk_*`, chalupy `h_*`, sklad, hlavná budova, brána; nové budovy pri vytvorení textúry. Stromy: čiapka do 3 px.
