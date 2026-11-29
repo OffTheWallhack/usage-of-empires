@@ -1456,3 +1456,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 193 – Tlmenejší sneh, chodníky bez snehu
 - Sneh na strechách (`snowRoof`) a čiapky na stromoch majú rovnaký jas ako sneh na zemi (na obrazovke ~170–200 namiesto 250). Zem o kúsok viac zasnežená.
 - Vrstva vyšliapaných chodníkov je nad zemou, takže hlina na nich ostáva; okraj chodníka má farbu podľa obdobia (zima rozšliapaný sneh, jeseň zlatistá tráva).
+
+
+## Krok 194 – Vyšliapané cestičky bez snehu
+- `drawWear`: v zime pokrytie podľa stupňa 0,72 / 0,86 / 0,95 / 1 / 1 (inak 0,16–1), takže aj slabo vyšliapaná cestička je hlina bez snehových bodiek.
