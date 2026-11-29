@@ -1358,3 +1358,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - Nový `drawHorseV(pose, frame)` – pixelový kôň 36×26 z boku, pózy idle (2), graze (2), walk (4). Textúry `hv_*`, pri HD grafike zväčšené `upTex`.
 - Starý kôň bol zmenšený HD kôň (46×40): zozadu bez hlavy, privysoký, chvost medzi nohami.
 - `horseTick`: režimy graze (6–12 s) / look (2–4 s), smer podľa pohybu na obrazovke. Vlk a medveď ostávajú po starom.
+
+
+## Krok 173 – UI ďalej od okrajov iPhonu
+- iOS Safari (iOS 26) rozmazáva obsah pod stavovým riadkom. Na telefóne `.tb` padding-top 22 px + safe area (predtým 4 px).
+- Spodná lišta: padding-bottom 3 px + 35 % safe area (predtým 5 px + celá safe area).
