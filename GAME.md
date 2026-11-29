@@ -1445,3 +1445,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 191 – Sneh na strechách
 - `snowRoof()`: v každom stĺpci obrázka budovy čiapka 3–5 px od horného okraja a zasnežená horná časť (do 40 % výšky, smerom dole redšie). Budovy `bk_*`, chalupy `h_*`, sklad, hlavná budova, brána; nové budovy pri vytvorení textúry. Stromy: čiapka do 3 px.
+
+
+## Krok 192 – Rýchlejšie spustenie
+- Profil: pri štarte ~11 s z toho ~9 s `makeGround` (4 regióny po ~2,2 s).
+- Cache API `uoe-gnd-1`: po nakreslení sa obrázok zeme (už s ročným obdobím) uloží ako PNG (9 s po štarte, po regiónoch). `gndPreload()` pred štartom Phaseru načíta uložené obrázky (najviac 2,5 s). Kľúč `gndKey()` = región + hash kódu kreslenia zeme, seed, svet, obdobie, odomknuté regióny, most, zoznam budov. Pri zhode sa `makeGround` preskočí. `?nogcache` vypne.
+- Test: 12,7 s → 3,5 s.
