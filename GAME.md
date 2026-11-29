@@ -1419,3 +1419,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 185 – Motýle, svetlušky a vtáky
 - `critters()`: 5 motýľov (deň), 16 svetlušiek (noc, ADD, blikanie), kŕdeľ 5–8 vtákov s tieňom každých 40–110 s. Všetko len vo výreze kamery, keď odletí z výrezu, presunie sa na náhodnú trávu vo výreze. V daždi a pri LOWFX nie.
+
+
+## Krok 186 – Stopy práce
+- Stromy, ložiská a kríky už mali triesky v `hitFx` (každých 0,55 s). Pribudol prach z kameňa pri každom údere.
+- `workFx()`: pri stavbe každých 0,45–0,75 s obláčik prachu a 2 triesky (oblúk hore, dopad, zmiznú), najviac 30 naraz. Len vo výreze kamery, nie pri LOWFX.
