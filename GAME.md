@@ -1377,3 +1377,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 176 – Nové modely piatich vecí
 - `SDF_ITEMS` (prsten, spona, listok, flasa, kotva): tvary z hladkých funkcií vzdialenosti (guľa, elipsoid, kapsula, prstenec, valec, mäkké spojenie). `sdfModel()` ich vzorkuje v 2–3× hustejšej mriežke (krok 0,3–0,4), normály berie priamo z tvaru, tieň v záhyboch tiež.
 - Renderer počíta s veľkosťou bodu `M.h` a odleskom podľa materiálu `M.spec`. Ostatné veci bez zmeny.
+
+
+## Krok 177 – Nové modely všetkých vecí
+- Zvyšných 19 vecí v `SDF_ITEMS` (šum `SDF.n`, šesťhranný hranol `SDF.hex`, reťaz kapsúl `SDF.chain`). Lampáš svieti (`emis`).
+- `sdfModel` najprv hrubá mriežka (každý 4. bod), jemne len pri povrchu. Modely sa stavajú na pozadí (`requestIdleCallback`, 6 s po štarte), náhľady v skrýši sa kreslia po jednom.
