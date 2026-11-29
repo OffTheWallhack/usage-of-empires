@@ -1428,3 +1428,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 187 – Osadníci nesú náklad
 - `carryTex(k)`: pixelové náklady 9×6 (polená, kamene, železo, zlato, kôš s jedlom, dosky, vrece). Pri chôdzi s `npc.carry` sa náklad kreslí na pleci (podľa najväčšej suroviny), pohupuje sa s krokom.
+
+
+## Krok 188 – Nikto nechodí cez budovy
+- Postavy stoja v `tileTop(x, y)` (stred políčka x−1 na zemi), budovy v `tileTop + (16, 0)`. Obrázok budovy preto zakrýva aj stĺpec `x + w`. `VBLK` (počítadlo) ho blokuje: hlavná budova, chalupy (HOUSES), každá budova v `makeBld` (okrem ciest), pri zbúraní sa uvoľní. Vchod (`bldEnt`) sa počíta až potom.
