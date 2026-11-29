@@ -1335,3 +1335,10 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 168 – Ostré suroviny (druhá oprava)
 - Príčina rozmazania: `#topbar` aj `.res` vnútri mali `zoom: var(--ui)` (0,85), takže riadok surovín bol na 72 %. Čísla mali efektívne 8,5 px. Teraz `#topbar .res{zoom:1}`, čísla 10 px.
+
+
+## Krok 169 – Keeper žije sám
+- V dedine sa pri štarte Keeper neovláda (bez `takeControl` v create a v `applyMode`). Kamera začne pri ňom, `followOn=false`.
+- Karta Keepera: tlačidlo `#cCtl` = Ovládať Keepera / Pustiť Keepera. Pustenie: `setCtrl(false)`, kamera prestane sledovať, na počítači sa zruší výber.
+- Kým ho neovládaš, ťuk na zem iba zruší výber (existujúca podmienka `ctrlNpc()`), WASD na počítači posúva kameru.
+- Jaskyňa a iné miesta (vlastné scény) bez zmeny.
