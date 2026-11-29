@@ -1388,3 +1388,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `storeFoot()`: po vytvorení obrázka skladu sa pre okolité políčka (nie za skladom) skontroluje, či by postava stála na nepriehľadných pixeloch obrázka. Také políčka idú do `STORE_X` (blokované, patria k skladu – `inStore`, `objTiles('store')`).
 - Postavy a ložiská sa kreslia v `tileTop`, budovy o pol políčka inde. Stred zóny je preto `r.x + w/2 + .5, r.y + d/2 − .5` a obrys zóny počíta s výškou terénu.
 - `plantableAt`: nič sa nevysadí bližšie ako 3 políčka od hlavnej budovy, skladu a budov.
+
+
+## Krok 179 – Svetlo počas dňa
+- `TOD_K` + `todGrade()`: kľúčové hodiny (úsvit 5:36, ráno 7:00, obed 12:30, podvečer 17:12–18:12, súmrak 19:30, 21:00). Plynulý prechod medzi nimi.
+- Shader `GfxFX`: sýtosť, kontrast, tóny v tieňoch a teplé slnko z boku (ráno zľava, večer sprava). Len WebGL, `GFX.tod`.
