@@ -1424,3 +1424,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 186 – Stopy práce
 - Stromy, ložiská a kríky už mali triesky v `hitFx` (každých 0,55 s). Pribudol prach z kameňa pri každom údere.
 - `workFx()`: pri stavbe každých 0,45–0,75 s obláčik prachu a 2 triesky (oblúk hore, dopad, zmiznú), najviac 30 naraz. Len vo výreze kamery, nie pri LOWFX.
+
+
+## Krok 187 – Osadníci nesú náklad
+- `carryTex(k)`: pixelové náklady 9×6 (polená, kamene, železo, zlato, kôš s jedlom, dosky, vrece). Pri chôdzi s `npc.carry` sa náklad kreslí na pleci (podľa najväčšej suroviny), pohupuje sa s krokom.
