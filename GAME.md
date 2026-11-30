@@ -1498,3 +1498,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 203 – Kríky podľa obdobia
 - Scatter kríkov/trávy preskakuje okruh 4,6 políčka okolo `CAMPFIRE` (lavičky, mrazák): suchý krík už neleží pod lavičkou.
 - `seasonPaint` má vetvu `veg` pre `g_d_bush/fern/grass/weed` a `bush`: jeseň žltohnedá, zima hnedosivá so snehom navrchu, jar drobné kvietky len na kríkoch; `seasonPaintAll` ich maľuje.
+
+## Krok 204 – Tlačidlá dole znova vidieť
+- Zrušený `translate:0 var(--iosgap)` z Kroku 199: iOS 26 v appke z plochy nekreslí fixed prvky pod `innerHeight`, takže posunutý dock bol skrytý. Dock ostáva na spodku viditeľnej časti, pás pod ním má tmavé pozadie `#0d0806`.
+- Karta úloh na telefóne: `.qg` 11 px, `.qstrip` 10 px, `.qch` 9 px.
