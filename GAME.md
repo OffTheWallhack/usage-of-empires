@@ -1494,3 +1494,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 202 – Vzhľad podľa loga
 - Farby z loga: kameň `--st1…5`, krv `--bl1/2`, zlato `--au1…3`, tŕne `--thorn` (pixelový pás 24×8, zobrazený 36×12) pod hornou lištou a nad dockom.
 - Telefón: horná lišta, suroviny (zapustené kamenné okienka), tlačidlá, dock (stlačené = krvavá červená, odznaky červené so zlatým lemom), karta úloh, `.full` hlavičky, `.sheet`, `.cfgp`. `--wood` a `--fr` sú kameň, takže sa zmenia aj ďalšie okná. Hlavné menu: Nová hra zlatá v kamennom ráme, ostatné tlačidlá kameň. `#ageBtn.ready` zlatý namiesto zeleného. Úvod a načítanie s tmavočerveným pozadím, zlatý pruh.
+
+## Krok 203 – Kríky podľa obdobia
+- Scatter kríkov/trávy preskakuje okruh 4,6 políčka okolo `CAMPFIRE` (lavičky, mrazák): suchý krík už neleží pod lavičkou.
+- `seasonPaint` má vetvu `veg` pre `g_d_bush/fern/grass/weed` a `bush`: jeseň žltohnedá, zima hnedosivá so snehom navrchu, jar drobné kvietky len na kríkoch; `seasonPaintAll` ich maľuje.
