@@ -1502,3 +1502,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 204 – Tlačidlá dole znova vidieť
 - Zrušený `translate:0 var(--iosgap)` z Kroku 199: iOS 26 v appke z plochy nekreslí fixed prvky pod `innerHeight`, takže posunutý dock bol skrytý. Dock ostáva na spodku viditeľnej časti, pás pod ním má tmavé pozadie `#0d0806`.
 - Karta úloh na telefóne: `.qg` 11 px, `.qstrip` 10 px, `.qch` 9 px.
+
+## Krok 205 – Jemnejší dážď, posúvanie v Stavať
+- Dážď: 16+8 kvapiek (predtým 26+14), ťah .45, opacity .42 (noc −.17), sýtosť v daždi .86, čľapky .32 a polovičný počet. `#rain .rz` sa škáluje `--rz` = (zoom / najväčší zoom)^.85, min .3.
+- Gumový okraj (Krok 161) bral `#sList` ako posúvač a vždy volal `preventDefault`, takže `#sPanel` sa nedal posúvať. Teraz `scr()` nájde skutočný posúvateľný rodič.
+- Telefón: `#sPanel:not(.det)` max. 56 % výšky obrazovky.
