@@ -1507,3 +1507,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - Dážď: 16+8 kvapiek (predtým 26+14), ťah .45, opacity .42 (noc −.17), sýtosť v daždi .86, čľapky .32 a polovičný počet. `#rain .rz` sa škáluje `--rz` = (zoom / najväčší zoom)^.85, min .3.
 - Gumový okraj (Krok 161) bral `#sList` ako posúvač a vždy volal `preventDefault`, takže `#sPanel` sa nedal posúvať. Teraz `scr()` nájde skutočný posúvateľný rodič.
 - Telefón: `#sPanel:not(.det)` max. 56 % výšky obrazovky.
+
+## Krok 206 – Predmety z Meshy
+- GLB z Meshy sa offline vykreslia (Three.js len ako nástroj, nie v hre) do `items/<id>.webp`: 24 otočení × 3 sklony (0, .35, .75 rad), políčko 192 px, ~150–360 kB.
+- `voxModel` vráti pre vec s obrázkom ľahký záznam (`lite`), `voxDraw` kreslí políčko podľa otočenia a sklonu; kým sa obrázok načítava alebo ak chýba, kreslí sa starý model. `?stare` vráti staré modely.
+- Chýbajú: rybka, flasa, kotva.
