@@ -1512,3 +1512,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - GLB z Meshy sa offline vykreslia (Three.js len ako nástroj, nie v hre) do `items/<id>.webp`: 24 otočení × 3 sklony (0, .35, .75 rad), políčko 192 px, ~150–360 kB.
 - `voxModel` vráti pre vec s obrázkom ľahký záznam (`lite`), `voxDraw` kreslí políčko podľa otočenia a sklonu; kým sa obrázok načítava alebo ak chýba, kreslí sa starý model. `?stare` vráti staré modely.
 - Chýbajú: rybka, flasa, kotva.
+
+## Krok 207 – Nová ikonka a návod na plochu
+- Ikonky (`favicon`, `apple-touch-icon`, `icon-192/512`, maskable) z loga z úvodnej obrazovky na tmavočervenom pozadí; odkazy `?v=2`.
+- Hlavné menu: tlačidlo `#tInst` → panel `#tInstP` s návodom pre iOS, Android a počítač; návod pre aktuálne zariadenie je prvý a orámovaný. Android má tlačidlo Nainštalovať (`beforeinstallprompt`). V appke z plochy je tlačidlo skryté.

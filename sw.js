@@ -1,7 +1,7 @@
 /* Usage of Empires – hra funguje aj bez internetu.
    Stránka: najprv internet (vždy najnovšia verzia), bez internetu posledná uložená.
    Ostatné (Phaser, písma, ikony): z pamäte telefónu, na pozadí sa obnovia. */
-const V = 'uoe-v1';
+const V = 'uoe-v2';
 const PAGE = './index.html';
 const CORE = ['./', PAGE, './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './favicon.png'];
 const EXT = ['https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js'];
