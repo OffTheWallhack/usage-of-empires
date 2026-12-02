@@ -1519,3 +1519,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 ## Krok 208 – Zvitok doby bez reštartu
 - `#ageSc .rays` mal 220vmax (na iPhone ~6000×6000 px vrstva) a točil sa; spolu s `backdrop-filter` z `dimBg` to pravdepodobne zhodilo Safari (stránka sa načítala znova). Teraz max 900 px a `scale(2.45)` v transforme. Anglický text tlačidla „Postúpiť do doby“.
+
+## Krok 209 – Ostrejšie 3D predmety
+- `items/<id>.webp`: 24 otočení × 2 sklony (.15, .55 rad), políčko 320 px (7680×640). Smer otáčania opravený (frame rastie s yaw doprava).
+- `items/<id>-t.webp`: 160 px ikonka pre zoznam a police. Veľký obrázok `itemLoad` len pre otvorenú vec (`openItem`, karta nálezu), `itemKeep` ho po zatvorení uvoľní – predtým sa načítali všetky naraz (~220 MB v pamäti).
+- Sklon v okne veci 0 až .8 pre obrázky z Meshy.
