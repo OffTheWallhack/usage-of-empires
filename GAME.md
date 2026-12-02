@@ -1528,3 +1528,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 210 – Prirodzenejšie chodenie a chodníky
 - `findPath`: 8 smerov (šikmo len cez voľný roh, cena ×1,414), potom `smoothPath` – priamky medzi bodmi, ak `lineOk` (bez lesa, dvora, plotu, útesu); body každé ~1 políčko, aj medzi stredmi.
 - Chôdza: malá odchýlka stopy na osadníka (±0,08), zákruty sa zrežú (0,3), posledný bod presne. `onStep` (šliapanie chodníka) sa volá pri zmene políčka pod nohami, nie pri bode trasy.
+
+## Krok 211 – Strechy a svetlá v zime
+- `snowRoof`: čiapka 2–4 px, pod ňou 1 px tieň, ďalší sneh len do 26 % výšky s plynulou (nie prahovou) hrúbkou; farba 146+46·l (zem 166+50·l).
+- `makeLight`: plynulý prechod (bez 16 stupňov), teplejšia farba; v zime svetlá ×0,68. Hlavná budova: zrušené 2 okenné svetlá vysoko na streche.
