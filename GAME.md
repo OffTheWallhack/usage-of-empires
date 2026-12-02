@@ -1524,3 +1524,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `items/<id>.webp`: 24 otočení × 2 sklony (.15, .55 rad), políčko 320 px (7680×640). Smer otáčania opravený (frame rastie s yaw doprava).
 - `items/<id>-t.webp`: 160 px ikonka pre zoznam a police. Veľký obrázok `itemLoad` len pre otvorenú vec (`openItem`, karta nálezu), `itemKeep` ho po zatvorení uvoľní – predtým sa načítali všetky naraz (~220 MB v pamäti).
 - Sklon v okne veci 0 až .8 pre obrázky z Meshy.
+
+## Krok 210 – Prirodzenejšie chodenie a chodníky
+- `findPath`: 8 smerov (šikmo len cez voľný roh, cena ×1,414), potom `smoothPath` – priamky medzi bodmi, ak `lineOk` (bez lesa, dvora, plotu, útesu); body každé ~1 políčko, aj medzi stredmi.
+- Chôdza: malá odchýlka stopy na osadníka (±0,08), zákruty sa zrežú (0,3), posledný bod presne. `onStep` (šliapanie chodníka) sa volá pri zmene políčka pod nohami, nie pri bode trasy.
