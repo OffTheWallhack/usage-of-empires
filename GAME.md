@@ -1516,3 +1516,6 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 207 – Nová ikonka a návod na plochu
 - Ikonky (`favicon`, `apple-touch-icon`, `icon-192/512`, maskable) z loga z úvodnej obrazovky na tmavočervenom pozadí; odkazy `?v=2`.
 - Hlavné menu: tlačidlo `#tInst` → panel `#tInstP` s návodom pre iOS, Android a počítač; návod pre aktuálne zariadenie je prvý a orámovaný. Android má tlačidlo Nainštalovať (`beforeinstallprompt`). V appke z plochy je tlačidlo skryté.
+
+## Krok 208 – Zvitok doby bez reštartu
+- `#ageSc .rays` mal 220vmax (na iPhone ~6000×6000 px vrstva) a točil sa; spolu s `backdrop-filter` z `dimBg` to pravdepodobne zhodilo Safari (stránka sa načítala znova). Teraz max 900 px a `scale(2.45)` v transforme. Anglický text tlačidla „Postúpiť do doby“.
