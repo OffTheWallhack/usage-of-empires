@@ -1548,3 +1548,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `PROF` má `cart` (Nosič, ikona `cart`). Osadník s touto profesiou plánuje cez `rolePlan` → `planCarter` (fúrik sa mu pridá), nespadá do `autoWork`/`autoStaff`/výprav. `cartRelease` pri zmene profesie vráti náklad do skladu a uvoľní rezervácie.
 - `autoCarters` už nespawnuje nových nosičov, raz zobrazí tip. Ondro a doterajší nosiči ostávajú (zamknutá profesia).
 - `uiPeople`: jeden zoznam (hrdina, osadníci, stáli s 🔒), ťuk na meno = kamera + premenovanie.
+
+## Krok 215 – Voľní robia, čo treba
+- `haulNeed`: čakajúce odvozy (stavba bez dreva, výroba `buf ≥ 6`, chata drevorubača) vs. voľní nosiči. Ak čaká viac, `autoWork` dá najviac 2 voľným `tmpCart` → plánujú ako nosiči (`planCarter`) a keď nemajú čo, vrátia sa k bežnej práci.
+- Zber pre voľných má dôvod v texte (`j.why`), napr. „v sklade treba drevo“.
