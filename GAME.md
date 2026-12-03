@@ -1585,3 +1585,11 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
   - nájazd: večer o 4–7 dní; do 3 h po termíne naživo, neskôr `raidOffline()` (veže ×3 + ľudia/4 proti sile 3+deň/8), správa v `WORLD.awayEv`.
   - loď: cez deň každé 2–3 dni na 4 h; prístav ukazuje `whenTxt()`.
   - biela líška (zima, ±45 min okolo západu, 5–9 dní, 30 min), sova (noc, 5–9 dní, 30 min), zlatý jeleň (deň, 2,5–4,5 dňa, do západu), pútnik (3 h pred západom až hodinu po, 2–3,5 dňa, do rána+30 min). `until` prežije zatvorenie hry, odchod ho nuluje.
+
+## Krok 221 – Počasie podľa mesta
+
+- `CITY` z `localStorage['uoe-city']` (predvolene Bratislava), výber v Nastaveniach cez Open-Meteo geocoding. Mení aj `sunTimes()`.
+- `wxFetch()` každých 20 min, `current=temperature_2m,weather_code,cloud_cover,wind_speed_10m`, cache `uoe-wx`. `wxNow()` platí 3 h, inak `null` → staré náhodné počasie. Test: `?pocasie=fog|storm|snow|rain|cloudy|clear|vietor`.
+- `wxKind()`: 0–1 jasno, 2–3 oblačno, 45/48 hmla, 51–67 a 80–82 dážď, 71–77 a 85–86 sneh, 95+ búrka.
+- Dážď a sneh (`rainNow`, `snowTick`) idú podľa počasia, sneh aj mimo zimy. Hmla = CSS vrstva `#fog`. Búrka = blesk `#flash` (bez neho pri obmedzenom pohybe) a zvuk `SFX('thunder')`. Oblačnosť tlmí slnko (`wxCl`). Vietor `WIND.ts = km/h / 40`.
+- `sw.js` (uoe-v3) open-meteo.com neukladá.
