@@ -1561,3 +1561,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 217 – Zarovnané ohnisko a miesta na sedenie
 - Oheň sa kreslil na `tileTop + (16, 8)`, teda na políčku x+1; teraz na `tileTop` políčka `CAMPFIRE`.
 - Lavice: (±2, ±2) okolo ohňa, sú v `objectTiles`. `SPOT_RES` rezervuje miesta (kruh okolo ohňa, 2 sedadlá na lavici); osadník ide k políčku vedľa lavice a pri príchode sa posunie na sedadlo (`seatOff`). Pri ďalšom `plan()` miesto uvoľní. Kruh okolo ohňa od 2 políčok. Fakle v novom svete (18,30) a (24,24).
+
+## Krok 218 – Míňanie a pozdravy
+
+- `scene.crowd(dt)` každý snímok: páry bližšie ako 0,46 políčka dostanú vizuálny odsun `n.ox/n.oy` (max 0,32, vyhladený). Idú proti sebe → každý uhne vpravo. Inak sa odtlačia. Sediaci, ovládaný hrdina a nosič s vozom sa nehýbu.
+- Pozdrav: pri prvom priblížení páru (<0,95) šanca 1/6, cooldown páru 90 s. Emote `wave`, krátka pauza `pauseT` vo fáze walk. 35 %: zastavia sa 2–3,5 s a pokecajú. S nákladom len kývnu. Polovica pozdravov má text (Čau!, Ako sa máš?, v zime Brrr, zima!).
+- Pri ohni každých 3–7 s niekto zo sediacich ukáže bublinu (rozhovor).
