@@ -1532,3 +1532,10 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 211 – Strechy a svetlá v zime
 - `snowRoof`: čiapka 2–4 px, pod ňou 1 px tieň, ďalší sneh len do 26 % výšky s plynulou (nie prahovou) hrúbkou; farba 146+46·l (zem 166+50·l).
 - `makeLight`: plynulý prechod (bez 16 stupňov), teplejšia farba; v zime svetlá ×0,68. Hlavná budova: zrušené 2 okenné svetlá vysoko na streche.
+
+## Krok 212 – Nové vyšliapané chodníky
+- Jemná mapa `FW` (4×4 body na políčko). `fwWalk` pri chôdzi každých ~0,22 políčka pridá mäkkú stopu (`fwStamp`, gauss σ 0,65 bodu) presne pod nohy.
+- `drawWear` kreslí z `FW` (bilineárne + široké okolie, šum na okrajoch): pošliapaná tráva / udupaný sneh → hlina → tmavá ryha; dlažba (štádium 5) dáva kamene len do hliny. Prekresľuje sa po dávkach (`FW_DIRTY`, 60 políčok / 0,3 s).
+- Zarastanie ×0,985 za hernú hodinu (dlažba nie). Uloženie `devworld-fw-v1`; staré `WEAR` sa pri prvom načítaní prevedú (rozmazané).
+- Zima: odtlačky nôh (`footprint`, max 260, zmiznú po ~23 s).
+- `WEAR`/`WSTAGE` ostávajú pre hľadanie cesty a info o políčku.
