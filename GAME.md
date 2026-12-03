@@ -1593,3 +1593,13 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `wxKind()`: 0–1 jasno, 2–3 oblačno, 45/48 hmla, 51–67 a 80–82 dážď, 71–77 a 85–86 sneh, 95+ búrka.
 - Dážď a sneh (`rainNow`, `snowTick`) idú podľa počasia, sneh aj mimo zimy. Hmla = CSS vrstva `#fog`. Búrka = blesk `#flash` (bez neho pri obmedzenom pohybe) a zvuk `SFX('thunder')`. Oblačnosť tlmí slnko (`wxCl`). Vietor `WIND.ts = km/h / 40`.
 - `sw.js` (uoe-v3) open-meteo.com neukladá.
+
+## Krok 222 – Sviatky, mesiac, trh a narodeniny
+
+- `holToday()`: mikulas 6.12, stedry 24.12 (večer `shiftOn` = nikto), vianoce 25.–26.12, silvester 31.12, novyrok 1.1, velkanoc (veľkonočná nedeľa a pondelok, `easterOf`), fasiangy (nedeľa–utorok pred Popolcovou stredou). `holTick` raz za deň: oznam, malý darček, bubliny.
+- `fireworks()`: 31.12 od 19:00 do 1:00 1.1, výbuchy z bodiek (700–900 ms, len posun a priehľadnosť), pri obmedzenom pohybe zriedka a krátko.
+- Mesiac: `moonPhase()`, `moonIc()` v lište v noci (ak je jasno alebo oblačnosť < 60 %), `moonDark()` zosvetlí nočnú tmu až o 28 % pri splne.
+- Sobotný trh `marketOn()` (sobota, východ+1 h až západ): stánok pri ohni, obchody lode pri sklade, `tradeN` sa vynuluje.
+- Narodeniny `WORLD.bday[key]` (náhodný deň, priradí sa pri prvom pohľade), 🎂 v zozname ľudí, oznam a +3 jedla.
+- Vitaj späť: najprv `WORLD.awayEv` (nájazd), loď, Mikuláš, spln, potom náhodné zápisky.
+- Letný čas: ide sám z hodín telefónu (už od Kroku 219).
