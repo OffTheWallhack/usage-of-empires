@@ -1539,3 +1539,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - Zarastanie ×0,985 za hernú hodinu (dlažba nie). Uloženie `devworld-fw-v1`; staré `WEAR` sa pri prvom načítaní prevedú (rozmazané).
 - Zima: odtlačky nôh (`footprint`, max 260, zmiznú po ~23 s).
 - `WEAR`/`WSTAGE` ostávajú pre hľadanie cesty a info o políčku.
+
+## Krok 213 – Pracovníci si nosia sami
+- `postHaul`: pracovník na stanovišti výrobnej budovy, keď `buf ≥ 4` a nosič nemá budovu zabratú (`claimC`), vezme až 8 kusov (`n.haul`, jeden z posádky naraz), odnesie do skladu (`nearStore`), cestou späť nesie surovinu (len vizuálne, výroba ju berie zo skladu ako doteraz) a vráti sa k práci.
+- Ak cesta neexistuje, tovar ostane pred budovou.
