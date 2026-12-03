@@ -1552,3 +1552,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 215 – Voľní robia, čo treba
 - `haulNeed`: čakajúce odvozy (stavba bez dreva, výroba `buf ≥ 6`, chata drevorubača) vs. voľní nosiči. Ak čaká viac, `autoWork` dá najviac 2 voľným `tmpCart` → plánujú ako nosiči (`planCarter`) a keď nemajú čo, vrátia sa k bežnej práci.
 - Zber pre voľných má dôvod v texte (`j.why`), napr. „v sklade treba drevo“.
+
+## Krok 216 – Priorita, kto čaká, skúsenosti
+- `WORLD.prio` (★ pri profesii): `autoWork` pridá surovine +400 k potrebe voľných.
+- Zoznam: žltá bodka pri čakajúcich (`Nemá čo robiť`, `Čaká…`), v hlavičke `čaká N`.
+- `WORLD.xp[key][res]` sa zvýši v `finishJob`; ★ od 15 (−10 % času), ★★ od 50 (−20 %) cez `xpMul` v trvaní práce.
