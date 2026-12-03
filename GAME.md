@@ -1575,3 +1575,13 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `dayPhase()`: deň (východ–západ), večer (západ–22:00), noc (22:00–východ). `scene.dph`.
 - `shiftOn(n)`: cez deň všetci, večer 45 %, v noci 30 % pracovníkov a nosičov (hash meno+deň+fáza). Priraďovanie prác, práca v budovách, nosiči a pomocníci s fúrikom sa riadia `shiftOn`. Ostatní večer idú na 80 % k ohňu, v noci spať.
 - Rýchlosť hry už hodiny nezrýchľuje. Tlačidlo Noc/Deň v Dev World posúva `CLOCK_OFF`.
+
+## Krok 220 – Skutočné dni a udalosti
+
+- `WORLD.found` = polnoc dňa založenia, `dayNum()` = deň dediny. Horná lišta: `fmtDate()` (Št 3. dec / Thu 3 Dec) + skutočný čas.
+- Jednorazovo sa zmaže uloženie Novej hry (`nw-*` → záloha `bk220-nw-*`, príznak `uoe-real1`). Dev World ostáva, deň sa mu dopočíta.
+- Skryté tempo `WORLD.pace` (herné minúty, 6 min hry = 1 deň) poháňa dorastanie stromov (`gtotal()`) a jedlo/pribúdanie ľudí (`meal(quiet)` bez oznamu Večera).
+- Udalosti v `WORLD.ev`: `evDue(k,a,b)` (prvý termín o 40 % medzery), `evAt(dni,'eve'|'day')`, `vnow()` = čas + `CLOCK_OFF`.
+  - nájazd: večer o 4–7 dní; do 3 h po termíne naživo, neskôr `raidOffline()` (veže ×3 + ľudia/4 proti sile 3+deň/8), správa v `WORLD.awayEv`.
+  - loď: cez deň každé 2–3 dni na 4 h; prístav ukazuje `whenTxt()`.
+  - biela líška (zima, ±45 min okolo západu, 5–9 dní, 30 min), sova (noc, 5–9 dní, 30 min), zlatý jeleň (deň, 2,5–4,5 dňa, do západu), pútnik (3 h pred západom až hodinu po, 2–3,5 dňa, do rána+30 min). `until` prežije zatvorenie hry, odchod ho nuluje.
