@@ -1543,3 +1543,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 213 – Pracovníci si nosia sami
 - `postHaul`: pracovník na stanovišti výrobnej budovy, keď `buf ≥ 4` a nosič nemá budovu zabratú (`claimC`), vezme až 8 kusov (`n.haul`, jeden z posádky naraz), odnesie do skladu (`nearStore`), cestou späť nesie surovinu (len vizuálne, výroba ju berie zo skladu ako doteraz) a vráti sa k práci.
 - Ak cesta neexistuje, tovar ostane pred budovou.
+
+## Krok 214 – Jeden zoznam ľudí, nosič ako profesia
+- `PROF` má `cart` (Nosič, ikona `cart`). Osadník s touto profesiou plánuje cez `rolePlan` → `planCarter` (fúrik sa mu pridá), nespadá do `autoWork`/`autoStaff`/výprav. `cartRelease` pri zmene profesie vráti náklad do skladu a uvoľní rezervácie.
+- `autoCarters` už nespawnuje nových nosičov, raz zobrazí tip. Ondro a doterajší nosiči ostávajú (zamknutá profesia).
+- `uiPeople`: jeden zoznam (hrdina, osadníci, stáli s 🔒), ťuk na meno = kamera + premenovanie.
