@@ -1,7 +1,7 @@
 /* Usage of Empires – hra funguje aj bez internetu.
    Stránka: najprv internet (vždy najnovšia verzia), bez internetu posledná uložená.
    Ostatné (Phaser, písma, ikony): z pamäte telefónu, na pozadí sa obnovia. */
-const V = 'uoe-v2';
+const V = 'uoe-v3';
 const PAGE = './index.html';
 const CORE = ['./', PAGE, './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './favicon.png'];
 const EXT = ['https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js'];
@@ -23,6 +23,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.match(PAGE).then(old => old ? timeout(net, 6000).catch(() => old) : net));
     return;
   }
+  if (u.hostname.endsWith('open-meteo.com')) return;   // počasie vždy živé, nie z pamäte
   if (!/^https?:$/.test(u.protocol) || u.pathname.includes('/music/') || r.headers.has('range')) return;   // hudba sa streamuje priamo
   e.respondWith(caches.match(r, { ignoreVary: true }).then(m => {
     const net = fetch(r).then(res => { if (res && (res.ok || res.type === 'opaque')) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; }).catch(() => m);
