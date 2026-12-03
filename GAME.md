@@ -1567,3 +1567,11 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `scene.crowd(dt)` každý snímok: páry bližšie ako 0,46 políčka dostanú vizuálny odsun `n.ox/n.oy` (max 0,32, vyhladený). Idú proti sebe → každý uhne vpravo. Inak sa odtlačia. Sediaci, ovládaný hrdina a nosič s vozom sa nehýbu.
 - Pozdrav: pri prvom priblížení páru (<0,95) šanca 1/6, cooldown páru 90 s. Emote `wave`, krátka pauza `pauseT` vo fáze walk. 35 %: zastavia sa 2–3,5 s a pokecajú. S nákladom len kývnu. Polovica pozdravov má text (Čau!, Ako sa máš?, v zime Brrr, zima!).
 - Pri ohni každých 3–7 s niekto zo sediacich ukáže bublinu (rozhovor).
+
+## Krok 219 – Skutočný čas dňa
+
+- `realMin()` = čas telefónu (+ `CLOCK_OFF` na testy: `?hod=21.5` alebo `uoeHour(h)`). `sunTimes()` = východ, západ a poludnie pre `WORLD.city` (predvolene Bratislava) cez vzorec NOAA, časové pásmo a letný čas z telefónu.
+- `clock.min` je teraz „čas svetla“: `canonMin()` mapuje skutočný čas po úsekoch (východ−90 min → 4:30, východ → 6:30, poludnie → 12:30, západ → 18:30, západ+90 → 21:30). Všetko staré svetlo, farby a hodiny podľa svetla tak sedí so skutočným slnkom. `clock.real` je skutočný čas na displeji.
+- `dayPhase()`: deň (východ–západ), večer (západ–22:00), noc (22:00–východ). `scene.dph`.
+- `shiftOn(n)`: cez deň všetci, večer 45 %, v noci 30 % pracovníkov a nosičov (hash meno+deň+fáza). Priraďovanie prác, práca v budovách, nosiči a pomocníci s fúrikom sa riadia `shiftOn`. Ostatní večer idú na 80 % k ohňu, v noci spať.
+- Rýchlosť hry už hodiny nezrýchľuje. Tlačidlo Noc/Deň v Dev World posúva `CLOCK_OFF`.
