@@ -1557,3 +1557,7 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `WORLD.prio` (★ pri profesii): `autoWork` pridá surovine +400 k potrebe voľných.
 - Zoznam: žltá bodka pri čakajúcich (`Nemá čo robiť`, `Čaká…`), v hlavičke `čaká N`.
 - `WORLD.xp[key][res]` sa zvýši v `finishJob`; ★ od 15 (−10 % času), ★★ od 50 (−20 %) cez `xpMul` v trvaní práce.
+
+## Krok 217 – Zarovnané ohnisko a miesta na sedenie
+- Oheň sa kreslil na `tileTop + (16, 8)`, teda na políčku x+1; teraz na `tileTop` políčka `CAMPFIRE`.
+- Lavice: (±2, ±2) okolo ohňa, sú v `objectTiles`. `SPOT_RES` rezervuje miesta (kruh okolo ohňa, 2 sedadlá na lavici); osadník ide k políčku vedľa lavice a pri príchode sa posunie na sedadlo (`seatOff`). Pri ďalšom `plan()` miesto uvoľní. Kruh okolo ohňa od 2 políčok. Fakle v novom svete (18,30) a (24,24).
