@@ -1603,3 +1603,10 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - Narodeniny `WORLD.bday[key]` (náhodný deň, priradí sa pri prvom pohľade), 🎂 v zozname ľudí, oznam a +3 jedla.
 - Vitaj späť: najprv `WORLD.awayEv` (nájazd), loď, Mikuláš, spln, potom náhodné zápisky.
 - Letný čas: ide sám z hodín telefónu (už od Kroku 219).
+
+## Krok 223 – Oprava pádov na iPhone
+
+- Príčina: `#ageSc .rays` mal 900 px × `scale(2.45)` a nekonečné otáčanie. WebKit vrstvu rasterizuje v zväčšenej veľkosti (~6600 px štvorec pri 3× = ~175 MB) → „A problem repeatedly occurred“.
+- Lúče: plná plocha bez transformu a otáčania, len nábeh priehľadnosti. `gamePause(true/false)` uspí Phaser loop, kým je zvitok otvorený.
+- `#dlgBg` bez `backdrop-filter: blur` nad WebGL (tmavšie pozadie namiesto rozmazania).
+- Skrýša: `cvFree()` nastaví staré canvasy na 0×0 pred prekreslením a pri zatvorení.
