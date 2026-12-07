@@ -1655,3 +1655,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `carTick` v `update`: `evS('car')`, cez deň (východ+1 h až západ−2 h), 7–8 dní, s trhoviskom 5–6. `until` prežije zatvorenie hry.
 - `carSpawn`: voz `makeWagon()` + obchodník (`pilg` sprite, teplý odtieň), cesta 13–19 políčok od ohňa k `carSpot()`. Klik na voz = sklad.
 - `carTrades()`: predaj surovine s najvyšším naplnením (25 % kapacity → zlato /4), vzácna vec za 10 zlata (do skrýše, `findCard`), kryštál 15, náradie 10, železo 5. Limity v `WORLD.carN`.
+
+## Krok 230 – Týždenná kronika
+
+- `WORLD.wk` {k = pondelok týždňa, s = snímka GOT + ľudia + budovy, c = počítadlá udalostí}. `wkInc`: loď, karavana, pútnik, pohladená líška/sova, zlatý jeleň.
+- `wkTick` každých 20 s: v nedeľu po 18:00 alebo v novom týždni zapíše `chron('week', text)` a ukáže okno (raz za týždeň, `done`), v novom týždni nová snímka.
+- `wkText`: len nenulové veci, slovenské tvary (1 / 2–4 / 5+), rozsah dátumov.
