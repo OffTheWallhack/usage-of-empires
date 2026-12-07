@@ -1628,3 +1628,10 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - Srdce `uoe-hb` {t, c} každé 3 s; `pagehide`/skrytie → c=1. Pri štarte c=0 a menej ako 120 s → `CRASHED` (len dotykové zariadenia) → `dw-low=1`, `uoe-autolow`, oznam.
 - FPS: každé 2 s `actualFps`, medián z 15 vzoriek < 24 dvakrát po sebe → `dw-low=1` na ďalšie spustenie.
 - Ručné vypnutie v Nastaveniach → `uoe-lowoff=1`, auto sa už nezapne.
+
+## Krok 226 – Počasie mení prácu
+
+- `wxEff()` (cache 1 s): dážď farma ×1,25, strom ×1,2, chôdza ×0,92; búrka farma ×1,1, strom ×1,3, chôdza ×0,85, ryby ×0,6; sneh farma ×0,7, strom ×1,1, chôdza ×0,8; hmla chôdza ×0,9; vietor ≥ 30 km/h mlyn ×1,3, < 8 km/h ×0,85; jasno a ≥ 24 °C farma ×1,1.
+- `prodMul` (aj offline dobiehanie), dĺžka práce pri strome, `pace` chôdze.
+- Kúrenie v `meal()`: pri snehu alebo ≤ 0 °C −⌈ľudia/3⌉ dreva za skrytý deň; keď chýba → `COLD` (chôdza ×0,85) a oznam.
+- `wxTick()` každých 5 s: oznam pri zmene druhu počasia. Žiadne blesky do stromov.
