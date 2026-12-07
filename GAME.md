@@ -1649,3 +1649,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `renderer.snapshot` → canvas s pruhom dole (názov, `fmtDate`, rok, čas, `WX_IC`+teplota, mesto) → JPEG 0,9 → náhľad `#photoP`. Ak beží stmievačka strihu, `resetFX` a 120 ms počkať.
 - Uložiť: `navigator.share({files})` (iPhone → Uložiť obrázok), inak stiahnutie `dedina-YYYY-MM-DD.jpg`.
 - `cinePOI` berie stred haly z `BUILDING` (posunutá dedina z Kroku 227).
+
+## Krok 229 – Karavana obchodníkov
+
+- `carTick` v `update`: `evS('car')`, cez deň (východ+1 h až západ−2 h), 7–8 dní, s trhoviskom 5–6. `until` prežije zatvorenie hry.
+- `carSpawn`: voz `makeWagon()` + obchodník (`pilg` sprite, teplý odtieň), cesta 13–19 políčok od ohňa k `carSpot()`. Klik na voz = sklad.
+- `carTrades()`: predaj surovine s najvyšším naplnením (25 % kapacity → zlato /4), vzácna vec za 10 zlata (do skrýše, `findCard`), kryštál 15, náradie 10, železo 5. Limity v `WORLD.carN`.
