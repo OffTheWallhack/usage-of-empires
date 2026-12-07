@@ -1635,3 +1635,10 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `prodMul` (aj offline dobiehanie), dĺžka práce pri strome, `pace` chôdze.
 - Kúrenie v `meal()`: pri snehu alebo ≤ 0 °C −⌈ľudia/3⌉ dreva za skrytý deň; keď chýba → `COLD` (chôdza ×0,85) a oznam.
 - `wxTick()` každých 5 s: oznam pri zmene druhu počasia. Žiadne blesky do stromov.
+
+## Krok 227 – Miesto dediny si vyberieš
+
+- `LAY` {hx, hy, sx, sy} z `nw-layout`: posun hlavnej budovy, ohňa, fakieľ, spania v hale, domovov osadníkov, štartových pozícií a skladu. `LBOX`/`SBOX` = jadro dediny a dvor skladu, pri posune sa pridajú do `RESERVED` (žiadne stromy) a ložiská sa im vyhnú (`LAYBOX`). `gndKey` obsahuje LAY.
+- `layAsk()` 1,6 s po štarte: len Nová hra, deň 1, bez budov, `nw-layask` nie je. Test: `?nolay`.
+- `layStart/layTap/layDraw/layNext`: lišta `#layBar` hore, ťuk na políčko, zelený/červený obdĺžnik. Platné políčko: tráva, výška 0, bez chodníka, ďaleko od rieky, mimo jaskyne. Sklad sa nesmie prekrývať s dedinou.
+- Po potvrdení `NOSAVE`, zmažú sa `nw-*` (okrem layout a layask) a stránka sa znova načíta.
