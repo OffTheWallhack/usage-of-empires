@@ -1642,3 +1642,10 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `layAsk()` 1,6 s po štarte: len Nová hra, deň 1, bez budov, `nw-layask` nie je. Test: `?nolay`.
 - `layStart/layTap/layDraw/layNext`: lišta `#layBar` hore, ťuk na políčko, zelený/červený obdĺžnik. Platné políčko: tráva, výška 0, bez chodníka, ďaleko od rieky, mimo jaskyne. Sklad sa nesmie prekrývať s dedinou.
 - Po potvrdení `NOSAVE`, zmažú sa `nw-*` (okrem layout a layask) a stránka sa znova načíta.
+
+## Krok 228 – Fotorežim v kine
+
+- `#photoBtn` (len v `body.cine`, výnimka v pravidle, ktoré v kine skrýva všetko), záblesk `#photoFl` (bez neho pri obmedzenom pohybe).
+- `renderer.snapshot` → canvas s pruhom dole (názov, `fmtDate`, rok, čas, `WX_IC`+teplota, mesto) → JPEG 0,9 → náhľad `#photoP`. Ak beží stmievačka strihu, `resetFX` a 120 ms počkať.
+- Uložiť: `navigator.share({files})` (iPhone → Uložiť obrázok), inak stiahnutie `dedina-YYYY-MM-DD.jpg`.
+- `cinePOI` berie stred haly z `BUILDING` (posunutá dedina z Kroku 227).
