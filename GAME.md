@@ -1616,3 +1616,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - Príčina: `#topbar` má `z-index:9000` (Krok 200) a `#colP` dostal posun pod lištu len na mobile (`html:not(.desk)`). Na počítači lišta prekryla hlavičku s `#colX`, odísť sa dalo len cez Esc.
 - `html.desk #colP{top:var(--tbh)}` – skrýša začína pod hornou lištou.
 - `.colback::after` na počítači ukáže značku „Esc“ (Esc už skrýšu zatváral).
+
+## Krok 224 – Pokojnejší zoom na Macu
+
+- `zoomCap(z)` (len `DESK`): zmena zoomu za snímok max. `ln(max/min)/4 · dt` (dt 1/120–0,25 s) → celý rozsah ≥ 4 s. Pri prechode cez celý krok z `zoomLevels` zastaví na 200 ms (dead zone).
+- Koliesko myši: najviac 1 krok za `4000 / počet krokov` ms (~0,44 s).
+- Safari `gesture*` ide tiež cez `zoomSoft` → rovnaký strop.
