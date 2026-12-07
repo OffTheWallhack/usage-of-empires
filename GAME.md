@@ -1622,3 +1622,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `zoomCap(z)` (len `DESK`): zmena zoomu za snímok max. `ln(max/min)/4 · dt` (dt 1/120–0,25 s) → celý rozsah ≥ 4 s. Pri prechode cez celý krok z `zoomLevels` zastaví na 200 ms (dead zone).
 - Koliesko myši: najviac 1 krok za `4000 / počet krokov` ms (~0,44 s).
 - Safari `gesture*` ide tiež cez `zoomSoft` → rovnaký strop.
+
+## Krok 225 – Automatický úsporný režim
+
+- Srdce `uoe-hb` {t, c} každé 3 s; `pagehide`/skrytie → c=1. Pri štarte c=0 a menej ako 120 s → `CRASHED` (len dotykové zariadenia) → `dw-low=1`, `uoe-autolow`, oznam.
+- FPS: každé 2 s `actualFps`, medián z 15 vzoriek < 24 dvakrát po sebe → `dw-low=1` na ďalšie spustenie.
+- Ručné vypnutie v Nastaveniach → `uoe-lowoff=1`, auto sa už nezapne.
