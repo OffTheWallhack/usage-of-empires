@@ -1661,3 +1661,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `WORLD.wk` {k = pondelok týždňa, s = snímka GOT + ľudia + budovy, c = počítadlá udalostí}. `wkInc`: loď, karavana, pútnik, pohladená líška/sova, zlatý jeleň.
 - `wkTick` každých 20 s: v nedeľu po 18:00 alebo v novom týždni zapíše `chron('week', text)` a ukáže okno (raz za týždeň, `done`), v novom týždni nová snímka.
 - `wkText`: len nenulové veci, slovenské tvary (1 / 2–4 / 5+), rozsah dátumov.
+
+## Krok 231 – Nálady osadníkov
+
+- `moodWhy(n)`: hlad −30, zima −20, dážď/búrka −6, jasno cez deň +6, nočná zmena −10, sedí pri ohni +8, sviatok +15, narodeniny +25, pokec (do 15 min) +5, skúsenosť ≥ 50 +5. Základ 65, rozsah 5–100.
+- `moodTick` každých 10 s, vyhladené (12 %). `moodMul`: ≥ 78 → práca ×0,92, < 38 → ×1,12.
+- Ikonka `.mood` v zozname ľudí, ťuk ukáže `moodTip` (najviac 3 dôvody).
