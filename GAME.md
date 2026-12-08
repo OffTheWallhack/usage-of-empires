@@ -1703,3 +1703,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `animSync` každých 30 s (len Nová hra): sliepky `fc<x>_<y>` pri chalupách (2 na chalupu, max 4 chalupy), ovce `fsheep` pri ≥ 6 ľuďoch. Voľné ohrady `pen.free`, `animalTarget` sa vyhne zablokovaným políčkam.
 - Jedlo: v `meal()` +⌊zvieratá/3⌋ za skrytý deň.
 - Pes: `makeDog` (3 snímky), `dogTick`: cez deň za strážcom (`keeper`), večer/v noci leží pri ohni, občas `dog` zvuk.
+
+## Krok 238 – Pohľadnica pre kamaráta
+
+- `pcLink()`: dáta zálohy bez ťažkých máp (`fw-v`, kľúče nad 60 kB), JSON → `CompressionStream('deflate-raw')` → base64url, `#pc=z...` (bez kompresie `#pc=j...`).
+- Skorý skript v hlavičke: rozbalí do `pc-*` v localStorage, `sessionStorage['uoe-pc']` a otvorí `#w=pc`.
+- `PC` svet: `NEW` logika, `SK` = `pc-`, `NOSAVE = true`, bez výberu miesta a pripomienky zálohy, lišta `#pcBar` s tlačidlom Moja dedina.
