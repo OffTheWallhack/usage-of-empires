@@ -1678,3 +1678,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `wearStep`: bez dlažby sa `WEAR` zastaví pod `steps[4]` (štádium 5 len cez `pave`).
 - `paveOffer` každých 5 min: ≥ 10 políčok v štádiu 4, najviac raz za 2 dni (`WORLD.paveAsk`), zvýraznenie `paveShow`, okno.
 - `pave(L, cost)`: −kameň, `WEAR = steps[4]`, `fwStamp`, prekreslenie. Chôdza na dlažbe ×1,15 (nosiči majú vlastný bonus).
+
+## Krok 234 – Rodiny a deti
+
+- `famTick` každú minútu. `WORLD.couples` [a, b, od]: nový pár najskôr na 2. deň, potom raz za 3 dni zo slobodných pracovníkov (nie hrdina, strážca, nosiči s rolou).
+- Dieťa: pár ≥ 4 dni, voľná posteľ v chalupe, jedlo ≥ 20 (−5), raz za 6 dní (`WORLD.kidAt`). Záznam v `WORLD.pop` s `kid` (čas), `par`, `nm` (`KID_NAMES`). `newSettler` → `worker:false`, `npc.kid`, mierka 0,72, rýchlosť 1,2.
+- Po `KID_MS` (14 dní) `kid = 0`, stane sa pracovníkom. `wkInc('kid')`.
