@@ -1709,3 +1709,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `pcLink()`: dáta zálohy bez ťažkých máp (`fw-v`, kľúče nad 60 kB), JSON → `CompressionStream('deflate-raw')` → base64url, `#pc=z...` (bez kompresie `#pc=j...`).
 - Skorý skript v hlavičke: rozbalí do `pc-*` v localStorage, `sessionStorage['uoe-pc']` a otvorí `#w=pc`.
 - `PC` svet: `NEW` logika, `SK` = `pc-`, `NOSAVE = true`, bez výberu miesta a pripomienky zálohy, lišta `#pcBar` s tlačidlom Moja dedina.
+
+## Krok 239 – Majstri remesla
+
+- `xpLv`: 15 → ★, 50 → ★★, 150 → ★★★ majster (rýchlosť ostáva max −20 %). `masterOf(n)` → {r, t} podľa najvyššej skúsenosti ≥ 150, tituly `MASTER_T` v mužskom/ženskom tvare (`fem`).
+- Pri zbere (`act === 'job'`): majster vo svojom remesle 12 % → náklad ×2 a iskra.
+- `chron('master', meno · titul)`, ikonka `.mstr` v zozname ľudí (ťuk ukáže titul).
