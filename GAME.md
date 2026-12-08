@@ -1690,3 +1690,10 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `WCH` (6 druhov, poradie podľa čísla týždňa), `wchNow()` → `WORLD.wch` {k, i, n, base, done, ann}; suroviny ×(ľudia/4), zaokrúhlené na 10.
 - Postup = `GOT[k] − base`. `wchTick` s `wkTick` každých 20 s: oznam novej výzvy, pri splnení vzácna vec do skrýše (alebo 10 zlata), `wkInc('wch')`.
 - Riadok `.qrow.wch` navrchu `qList` a `achQ`.
+
+## Krok 236 – Zvuky podľa počasia a času
+
+- Nové vrstvy `rain` (pásmový šum 1,7 kHz) a `drops` (vysoký šum): hlasitosť `RAIN.k`, búrka ×1,4.
+- `wind` × (0,4 + km/h / 25), najviac ×1,6. Cvrčky: leto 1, jar/jeseň 0,5, zima 0; teplota ≥ 14 °C plne, ≥ 8 °C 0,4; v daždi 0,2.
+- Ranný spev: východ −30 až +100 min, `warble/chirp/thrush` do plánovača; v daždi, snehu, búrke a cez zimný deň sa vtáky vyhodia.
+- Prepínač `dw-sndwx` v Nastaveniach pri meste.
