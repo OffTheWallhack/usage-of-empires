@@ -1684,3 +1684,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `famTick` každú minútu. `WORLD.couples` [a, b, od]: nový pár najskôr na 2. deň, potom raz za 3 dni zo slobodných pracovníkov (nie hrdina, strážca, nosiči s rolou).
 - Dieťa: pár ≥ 4 dni, voľná posteľ v chalupe, jedlo ≥ 20 (−5), raz za 6 dní (`WORLD.kidAt`). Záznam v `WORLD.pop` s `kid` (čas), `par`, `nm` (`KID_NAMES`). `newSettler` → `worker:false`, `npc.kid`, mierka 0,72, rýchlosť 1,2.
 - Po `KID_MS` (14 dní) `kid = 0`, stane sa pracovníkom. `wkInc('kid')`.
+
+## Krok 235 – Týždenná výzva
+
+- `WCH` (6 druhov, poradie podľa čísla týždňa), `wchNow()` → `WORLD.wch` {k, i, n, base, done, ann}; suroviny ×(ľudia/4), zaokrúhlené na 10.
+- Postup = `GOT[k] − base`. `wchTick` s `wkTick` každých 20 s: oznam novej výzvy, pri splnení vzácna vec do skrýše (alebo 10 zlata), `wkInc('wch')`.
+- Riadok `.qrow.wch` navrchu `qList` a `achQ`.
