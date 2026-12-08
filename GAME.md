@@ -1672,3 +1672,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 - `bkSave` zapíše `SK('bk-last')`. 9 s po štarte: deň ≥ 3, posledná záloha > 7 dní a pripomienka nie častejšie ako raz za 3 dni (`bk-ask`) → okno s tlačidlom Zálohovať teraz.
 - Skutočný cloud (Supabase) zatiaľ nie, súbor cez zdieľanie ide do iCloudu.
+
+## Krok 233 – Vydláždené chodníky
+
+- `wearStep`: bez dlažby sa `WEAR` zastaví pod `steps[4]` (štádium 5 len cez `pave`).
+- `paveOffer` každých 5 min: ≥ 10 políčok v štádiu 4, najviac raz za 2 dni (`WORLD.paveAsk`), zvýraznenie `paveShow`, okno.
+- `pave(L, cost)`: −kameň, `WEAR = steps[4]`, `fwStamp`, prekreslenie. Chôdza na dlažbe ×1,15 (nosiči majú vlastný bonus).
