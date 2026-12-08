@@ -1697,3 +1697,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `wind` × (0,4 + km/h / 25), najviac ×1,6. Cvrčky: leto 1, jar/jeseň 0,5, zima 0; teplota ≥ 14 °C plne, ≥ 8 °C 0,4; v daždi 0,2.
 - Ranný spev: východ −30 až +100 min, `warble/chirp/thrush` do plánovača; v daždi, snehu, búrke a cez zimný deň sa vtáky vyhodia.
 - Prepínač `dw-sndwx` v Nastaveniach pri meste.
+
+## Krok 237 – Zvieratá v dedine
+
+- `animSync` každých 30 s (len Nová hra): sliepky `fc<x>_<y>` pri chalupách (2 na chalupu, max 4 chalupy), ovce `fsheep` pri ≥ 6 ľuďoch. Voľné ohrady `pen.free`, `animalTarget` sa vyhne zablokovaným políčkam.
+- Jedlo: v `meal()` +⌊zvieratá/3⌋ za skrytý deň.
+- Pes: `makeDog` (3 snímky), `dogTick`: cez deň za strážcom (`keeper`), večer/v noci leží pri ohni, občas `dog` zvuk.
