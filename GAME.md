@@ -1667,3 +1667,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `moodWhy(n)`: hlad −30, zima −20, dážď/búrka −6, jasno cez deň +6, nočná zmena −10, sedí pri ohni +8, sviatok +15, narodeniny +25, pokec (do 15 min) +5, skúsenosť ≥ 50 +5. Základ 65, rozsah 5–100.
 - `moodTick` každých 10 s, vyhladené (12 %). `moodMul`: ≥ 78 → práca ×0,92, < 38 → ×1,12.
 - Ikonka `.mood` v zozname ľudí, ťuk ukáže `moodTip` (najviac 3 dôvody).
+
+## Krok 232 – Pripomienka zálohy
+
+- `bkSave` zapíše `SK('bk-last')`. 9 s po štarte: deň ≥ 3, posledná záloha > 7 dní a pripomienka nie častejšie ako raz za 3 dni (`bk-ask`) → okno s tlačidlom Zálohovať teraz.
+- Skutočný cloud (Supabase) zatiaľ nie, súbor cez zdieľanie ide do iCloudu.
