@@ -1724,3 +1724,17 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `packVeg`: stromy, tráva, kríky, rákosie, brehové kamene a tiene v jednej textúre `vegatlas`; jednotlivé kľúče fungujú ďalej, ale `getSourceImage()` pri nich vráti celý atlas. Počiatky tieňov sú v `SHO`.
 - `vegScan`/`vegCull`: štvorce 256 px, mimo výrezu `cameraFilter = -1`.
 - Merané (Dev World, 390×844, MobilePipeline): 6430 → 335 kreslení na snímok, sprity v HTML 885 → 538 kB.
+
+## Krok 241 – Krajšia zem
+
+- `makeGround`: `mudAt` (plynulá hlina + kamienky) a `cobAt` (dlažba z najbližších stredov, svetlo zľava) namiesto `mudC`/`grav` šumu.
+- `winterPix`: presvitanie trávy plynulé, mäkké záveje. `seasonPaint` už v zime zem druhýkrát nefarbí.
+
+## Krok 242 – Hrdina, ktorý počúva
+
+- Jedno pravidlo: hrdina zavolaný (tlačidlo `#heroB` alebo ťuk naňho) → čo ťukneš, to spraví (`heroCmd`): zem, strom, kameň, krík, stavba, oheň, jaskyňa. Na počítači to isté pravým klikom. Druhý ťuk na hrdinu otvorí jeho kartu.
+- `hw` = rozrobená práca: `heroNext` po dokončení pokračuje na najbližšom rovnakom mieste do 10 políčok; končí pri plnom sklade, inom príkaze alebo pohybe.
+- `heroTick`: nájazd ho zapne sám a pri príšere do 3 políčok bije sám; po 45 s bez príkazu sa vráti k svojmu životu (po nájazde po 15 s).
+- `heroMul`: ľudia do 6 políčok od vedeného hrdinu pracujú ×0,8 času (iskra). XP: +1 za zber, +4 za stavbu.
+- Opravené: značka cieľa (`targetMark`) sa nikdy neskrývala, lebo `else` bolo v komentári.
+- Hudba: `MUS_SET` je stále prázdny, čaká na skladby zo Suno (day, night, cave, win).
