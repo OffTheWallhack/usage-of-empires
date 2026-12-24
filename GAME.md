@@ -1762,3 +1762,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 - `makeVlGround` kreslí skutočnú zem (lúka, ľan, dlažba, cesty, jazero, sneh), `vlNodeTex` kryštály, ľan, zrúcaniny a truhlicu, `decorate()` les a podrast z obrázkov dediny. Rozloženie zón, uzly a odmeny sa nezmenili.
 - Na rázcestí a v údolí sa skryje karta úloh (prekrývala tlačidlo Späť).
+
+## Krok 248 – Hlavná budova rastie s dobou
+
+- Sprity `hall0` (Pravek), `hall1` (Doba kamenná), `hall` (Doba železná). Rovnaký rozmer 205×160 a pôdorys, preto svetlá, fakle aj ťuknutie ostali. Kreslí ich `tools/art/ages.py` z pôvodného `spr/hall.png`, farby strechy sú v `paint.py`.
+- `hallIm()` vyberie sprite podľa `WORLD.age`, `hallTex()` nahradí textúru `tcS` (aj so snehom), `hallGrow()` po zavretí zvitku novej doby ukáže prestavbu. Ukážková dedina v menu (`WORLD.demo`) má vždy poslednú podobu.
