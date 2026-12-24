@@ -1715,3 +1715,12 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `xpLv`: 15 → ★, 50 → ★★, 150 → ★★★ majster (rýchlosť ostáva max −20 %). `masterOf(n)` → {r, t} podľa najvyššej skúsenosti ≥ 150, tituly `MASTER_T` v mužskom/ženskom tvare (`fem`).
 - Pri zbere (`act === 'job'`): majster vo svojom remesle 12 % → náklad ×2 a iskra.
 - `chron('master', meno · titul)`, ikonka `.mstr` v zozname ľudí (ťuk ukáže titul).
+
+## Krok 240 – Krajšia dedina: stromy a budovy
+
+- Stromy `tr_*` sú nakreslené nanovo (`tools/art/trees.py`), budovy `b_*`, `hall`, `store`, `hut` premaľované (`tools/art/paint.py`): materiál strechy podľa polygónov `RF`, svetlo zľava, svetlejšie steny. Rozmery budov sa nezmenili. Do hry ich vloží `tools/art/inject.py`. Vrhané tiene budov ostávajú zrušené (Krok 50.3).
+- Pixely strechy majú v PNG alfu 252 – podľa nej `snowSpr` kladie sneh (po zasnežení 251). Pri úprave spritu alfu zachovaj.
+- `snowSpr` nahrádza `snowCap`/`snowRoof` pre `SNOWY` (stromy a budovy). Jeseň: jedna farba na strom.
+- `packVeg`: stromy, tráva, kríky, rákosie, brehové kamene a tiene v jednej textúre `vegatlas`; jednotlivé kľúče fungujú ďalej, ale `getSourceImage()` pri nich vráti celý atlas. Počiatky tieňov sú v `SHO`.
+- `vegScan`/`vegCull`: štvorce 256 px, mimo výrezu `cameraFilter = -1`.
+- Merané (Dev World, 390×844, MobilePipeline): 6430 → 335 kreslení na snímok, sprity v HTML 885 → 538 kB.
