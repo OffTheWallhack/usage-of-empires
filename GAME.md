@@ -1772,3 +1772,11 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 - Sprity `hut` (Pravek), `hut1`, `hut2`, kreslí ich `huts()` v `tools/art/ages.py`. `hutIm()` vyberá podľa `WORLD.age`, okná sú v `HUT_L`.
 - `hutsGrow()` (volá ho `hallGrow`) vymení textúry `bk_hut` a `bs_hut0–2` pod rovnakým kľúčom, vráti ich všetkým obrázkom a obnoví svetlá. V Dev World ostávajú vedľa seba podoby 1 a 2.
+
+## Krok 250 – Rieka a most
+
+- `WETM` (plní ho `makeGround`): hĺbka vody po pixeloch. `winterPix` podľa nej kreslí ľad, vodu a kryhy, preto rieka pokračuje aj pod mostom a nie je z políčok. `wetS(x, y)` = to isté pre bod na mape.
+- `brShade` = tieň mosta na hladine, dláždený nástup na oboch koncoch, okraj piesku ide podľa `wetV`.
+- `riverTidy()` posunie stromy z vody a spred mosta (políčko na ťažbu ostáva), zmaže kríky vo vode a trstinu nechá len v trsoch. Trstina = `makeReed()` (`reed`, `reed2`).
+- **Safari nemá `ctx.filter`:** rozmazanie robí `softDraw()`. Tieň pod stromami (`castSh`) je elipsa. Pri skúšaní pre iPhone v Chrome zmaž `CanvasRenderingContext2D.prototype.filter`.
+- `snowSpr`: holý kmeň pod korunou sa nesneží.
