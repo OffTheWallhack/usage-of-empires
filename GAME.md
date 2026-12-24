@@ -1738,3 +1738,17 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `heroMul`: ľudia do 6 políčok od vedeného hrdinu pracujú ×0,8 času (iskra). XP: +1 za zber, +4 za stavbu.
 - Opravené: značka cieľa (`targetMark`) sa nikdy neskrývala, lebo `else` bolo v komentári.
 - Hudba: `MUS_SET` je stále prázdny, čaká na skladby zo Suno (day, night, cave, win).
+
+## Krok 243 – Hudba v dedine
+
+- `music/day1.mp3`, `night1.mp3`, `cave1.mp3` (Suno, −18 LUFS, 112 kb/s, stiahnuté okraje). Ďalšiu skladbu stačí nahrať do `music/` a pridať meno do `MUS_SET`. Chýba `win` a hudba bossa.
+- Prvá skladba do 1,5 min, ďalšie o 4–9 min, v jaskyni o 25–60 s. Pri zmene deň/noc sa skladba stiahne a príde správna (`MUS.night`).
+
+## Krok 244 – Skaly, kríky a polia
+
+- `trees.py` kreslí aj kríky (`bush`), `paint.py` → `simple()` presvetlí skaly, drobnosti, polia, most a prastarý strom.
+- `snowSpr` aj pre kríky. `winterPix`: hranica lesa v snehu je plynulá.
+
+## Krok 245 – Hrdinu vždy vidíš
+
+- `heroSee`: stromy a budovy, ktoré zakrývajú vedeného hrdinu, majú alpha 0,38 (kontrola každých 0,14 s, len vo výreze).
