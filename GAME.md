@@ -1780,3 +1780,10 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `riverTidy()` posunie stromy z vody a spred mosta (políčko na ťažbu ostáva), zmaže kríky vo vode a trstinu nechá len v trsoch. Trstina = `makeReed()` (`reed`, `reed2`).
 - **Safari nemá `ctx.filter`:** rozmazanie robí `softDraw()`. Tieň pod stromami (`castSh`) je elipsa. Pri skúšaní pre iPhone v Chrome zmaž `CanvasRenderingContext2D.prototype.filter`.
 - `snowSpr`: holý kmeň pod korunou sa nesneží.
+
+## Krok 251 – Pokojný začiatok
+
+- Poradie: okno „Kde bude dedina?“ (hlavné tlačidlo = Začať tu) → návod `TUT` (9 krokov) → karta cieľa. `tutBusy()` drží oznamy, sviatky, výzvu týždňa a prácu osadníkov, kým hráč nedôjde ku kroku 4. V pohľadnici (`#pc=`) sa návod nespúšťa.
+- `TUT[].in` = čo sa spraví na začiatku kroku, `tutFree()` pustí hrdinu, `tutLook()` posunie kameru. Počas návodu je karta cieľa skrytá (`body.tuton`).
+- Karta `#qCard`: hlavný cieľ + `gSub` (ako na to). V I. kapitole bez vedľajších úloh, potom 2 najbližšie k splneniu. Keď je stavba cieľa položená, `siteOn()` ukáže, že treba len počkať alebo poslať hrdinu.
+- Číslo na Úlohách = kroky do konca kapitoly. Nová dedina (I. kapitola) pracuje aj na Štedrý večer.
