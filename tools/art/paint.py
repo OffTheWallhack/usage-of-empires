@@ -78,10 +78,16 @@ def save(k,out,a,mask,ncol):
         px=o[m].reshape(1,-1,3); q=Image.fromarray(px,'RGB').quantize(n,method=Image.Quantize.MEDIANCUT,kmeans=3,dither=0); p=np.array(q.getpalette()[:n*3]).reshape(-1,3); u=np.array(q)[0]
         idx[m]=u+len(pal); pal+= [tuple(int(v) for v in t) for t in p]; al+=[av]*len(p)
     im=Image.fromarray(idx,'P'); im.putpalette(sum(map(list,pal),[])); im.save(f'new/{k}.png',transparency=bytes(al),optimize=True)
-def simple(k,g=.8,sat=1.1,mul=1.05):
+def simple(k,g=.8,sat=1.1,mul=1.05,tint=(1,1,1)):
     A=np.array(Image.open(f'spr/{k}.png').convert('RGBA')); a=A[...,3]>100; c=A[...,:3].astype(float); l=lum(c); f=255*np.power(l/255,g)*mul/np.maximum(l,1); o=c*f[...,None]; gl=lum(o)[...,None]
-    save(k,np.clip(gl+(o-gl)*sat,0,225),a,np.zeros_like(a),64)
+    save(k,np.clip((gl+(o-gl)*sat)*np.array(tint),0,225),a,np.zeros_like(a),64 if a.size<9000 else 160)
 if __name__=='__main__':
     ks=[f[:-4] for f in os.listdir('spr') if f.startswith('b_') or f in('hall.png','store.png','hut.png')]
     for k in ks: paint(k)
-    for k in ('tr_dead0','tr_dead1','tr_dead2','tr_stump0','g_d_bush1','g_d_bush2','g_d_dry1','g_d_grass1','g_d_grass2','g_d_fern1','g_d_fern2','g_d_fern3','g_d_weed','g_d_log'): simple(k)
+    for k in ('tr_dead0','tr_dead1','tr_dead2','tr_stump0','g_d_dry1','g_d_grass1','g_d_grass2','g_d_fern1','g_d_fern2','g_d_fern3','g_d_weed','g_d_log'): simple(k)
+    # Krok 244: skaly, drobnosti, polia, most a prastarý strom
+    for k in ('g_ore','g_oreDone','p_gold','r_rock1','r_rock2','r_rock3','g_d_rock1','g_d_rock2'): simple(k,.66,.85,1.0)
+    for k in ('r_cliff','r_cave'): simple(k,.64,.95,1.0)
+    for k in ('r_br0','r_br1','r_br2','r_pier','p_dock','p_boat','p_well2'): simple(k,.74,1.05,1.04)
+    for k in ('p_trough','p_barrow','p_bench','p_coop','p_barrels','p_wood','p_crates','p_torch','g_d_log'): simple(k,.76,1.12,1.05)
+    for k,t in (('p_hay',(1.04,.98,.84)),('f_wheat',(1.05,.98,.82)),('f_sown',(1.08,.98,.84)),('f_veg',(.98,1.05,.86)),('p_anc',(1.0,1.0,.95))): simple(k,.78 if k!='p_anc' else .72,1.0 if k!='f_veg' else 1.1,1.04,t)

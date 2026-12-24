@@ -127,3 +127,16 @@ oak('tr_apple0',8,APP,50,50,apple=True,n=22)
 spruce('tr_spruce0',1,SPR[0],33,64,tiers=8); spruce('tr_spruce1',2,SPR[1],29,52,tiers=7); spruce('tr_spruce2',3,SPR[1],30,56,tiers=7); spruce('tr_spruce3',4,SPR[0],26,58,tiers=8)
 spruce('tr_spruce4',5,SPR[1],20,30,trunk=3,tiers=5); spruce('tr_spruce5',6,SPR[1],24,64,trunk=22,tiers=5,pine=True)
 birch('tr_aut0',4,BIR,36,56,BIRB); birch('tr_aut1',9,BIR,34,52,BIRB); birch('tr_aut2',15,MAP[0],40,54,BARK,24,False); birch('tr_aut3',27,MAP[1],38,52,BARK,22,False)
+# ---- Krok 244: kríky (rovnaké trsy ako koruny stromov)
+def bush(name,seed,ramp,W,H,n=9,berry=None):
+    rng=np.random.default_rng(seed); s=S(W+12,H+10); cx=s.cx=(W+12)//2; cy=H*.52+4; rx,ry=W/2-1,H/2-1; B=[]
+    for i in range(n):
+        a=i*2.39996+seed; q=math.sqrt((i+.5)/n); B.append((cx+math.cos(a)*q*rx*.72,cy+math.sin(a)*q*ry*.62,(1-q)*W*.2,W*.2*rng.uniform(.85,1.15)))
+    crown(s,B,ramp,rng,(cx,cy),(rx*1.1,ry*1.15),.2)
+    k=0
+    while berry and k<berry:
+        x,y=int(cx+rng.uniform(-rx,rx)*.8),int(cy+rng.uniform(-ry,ry)*.75)
+        if s.leaf[y,x] and s.leaf[y,x+1]: s.put(x,y,hx('d0483e'),True); s.put(x+1,y,hx('8e2a28'),True); k+=1
+    return finish(s,name)
+BU=R('161d11','26321a','3a4825','4f602e','6a7a39','879248')
+bush('g_d_bush1',5,BU,25,20,11); bush('g_d_bush2',12,OAK[2],20,17,8); bush('p_berry',7,OAK[0],25,20,10,11); bush('p_berryE',7,BU,24,19,9)
