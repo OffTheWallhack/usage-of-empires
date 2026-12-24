@@ -33,3 +33,47 @@ clr=poly([(160,0),(204,0),(204,50+K),(193,50+K),(193,60),(160,48)]); keep=poly([
 B[clr&~keep,3]=0
 ys,xs=np.nonzero(top&(A[...,3]>100)); B[ys+K,xs]=A[ys,xs]
 Image.fromarray(B).save('spr/hall1.png')
+
+# ============ Krok 249: chalupy osadníkov podľa doby ============
+# hut = Pravek (pôvodná slama), hut1 = Doba kamenná (šindeľ, svetlé drevo), hut2 = Doba železná (kamenné prízemie, biela omietka s trámami, bridlica)
+def huts():
+    S=Image.open('spr/hut.png').convert('RGBA'); W,H=S.size; O=np.array(S); a=O[...,3]>100
+    def poly(p):
+        m=Image.new('L',(W,H),0); ImageDraw.Draw(m).polygon(p,fill=255); return np.array(m)>0
+    roof=poly([(14,21),(43,7),(47,4),(54,4),(66,25),(64,28),(59,37),(53,46),(40,42),(27,47)])|poly([(30,50),(40,46),(40,53),(32,57)])
+    edge=poly([(0,33),(12,21),(43,6),(45,8),(14,23),(3,34)])|poly([(60,18),(78,33),(76,35),(66,28)])
+    chim=poly([(45,0),(54,0),(54,6),(45,8)])
+    wall=a&~roof&~edge&~chim
+    L=poly([(4,34),(13,22),(20,33),(27,47),(40,43),(40,72),(20,72),(4,58)]); R=poly([(40,42),(53,46),(59,37),(65,28),(75,34),(75,60),(56,72),(40,72)])
+    y,x=np.mgrid[0:H,0:W]; l=lum(O[...,:3].astype(float)); r=np.random.default_rng(3); n=r.random((H,W))
+    # výška nad zemou: spodná hrana steny ide v izometrii do stredu (x=40) nižšie
+    base=np.where(x<40,71-(40-x)*.36,71-(x-40)*.36); z=base-y
+    hx=lambda s:np.array([int(s[i:i+2],16) for i in (0,2,4)],float)
+    def door(C,cx,top,w,sh):
+        m=(abs(x-cx)<=w)&(y>=top)&(z>=1); C[m&wall]=hx('45382c')*sh; e=m&((abs(x-cx)==w)|(y==top)); C[e&wall]=hx('2c1d12'); C[(x==cx+1)&(y==top+8)&wall]=hx('c8a04a')
+    def win(C,cx,cy,w,h):
+        o=(abs(x-cx)<=w+1)&(abs(y-cy)<=h+1)&wall; C[o]=hx('3a271a'); i=(abs(x-cx)<=w)&(abs(y-cy)<=h)&wall; C[i]=hx('6f7f86'); C[i&(x==cx)]=hx('3a271a'); C[(y==cy+h+2)&(abs(x-cx)<=w+1)&wall]=hx('8a7a62')
+    slope=np.where(x<40,(40-x)*.5,(x-40)*.5)           # vodorovné línie na stene stúpajú od stredného rohu
+    v=np.round(y+slope).astype(int)
+    for k in (1,2):
+        C=O[...,:3].astype(float).copy(); lit=np.where(x<40,.86,1.06)
+        if k==1:                                        # dosky: teplé svetlé drevo, vodorovné škáry
+            t=(.86+.24*n)*lit*np.where(v%4==0,.62,np.where(v%4==1,1.12,1.)); c=hx('6e614a')[None,None]*t[...,None]
+            c=np.where(((z<5)&(z>=-3))[...,None],hx('77736a')*(.72+.5*n)[...,None]*lit[...,None],c)
+        else:                                           # kamenné prízemie a biela omietka
+            t=(.93+.12*n)*lit; c=hx('a89f8a')[None,None]*t[...,None]
+            br=((v//4)%2*3+x)%7==0; st=(.78+.34*np.kron(r.random((H//4+1,W//6+1)),np.ones((4,6)))[:H,:W])*lit*np.where(br|(v%4==0),.6,1.)
+            c=np.where((z<13)[...,None],hx('86857f')*st[...,None],c)
+        C[wall]=c[wall]
+        beam=hx('43362b') if k==2 else hx('4c4036')
+        def b(m,s=1.): C[m&wall]=beam*s*(.9+.2*n[m&wall])[:,None]
+        b((abs(x-40)<=1)|(abs(x-5)<=0)|(abs(x-74)<=0))
+        if k==2:
+            b((z>=13)&(z<15)); b((abs(x-14)<=0)&(z>14)); b((abs(x-24)<=0)&(z>14)); b((abs(x-58)<=0)&(z>14)); b((abs(x-67)<=0)&(z>14)); b((abs((x-58)*1.6-(y-36))<1.2)&(x>58)&(x<67)&(z>14)); b((abs((14-x)*1.5-(y-36))<1.2)&(x<14)&(z>14))
+        door(C,31,56,3,1.); win(C,13,45,2,2); win(C,47,54,2,2); win(C,62 if k==1 else 63,47,1,2)
+        eave=wall&np.roll(roof|edge,1,0); C[eave]*=.55; C[wall&np.roll(roof|edge,2,0)&~eave]*=.78   # tieň pod odkvapom
+        D=O.copy(); D[...,:3]=C.clip(0,255).astype(np.uint8)
+        # pôvodné porasty a kamene pri zemi ostanú (mimo stien), nech dom nesedí na holej hrane
+        keep=wall&((x<5)|(x>75)|(z<-1)); D[keep]=O[keep]
+        Image.fromarray(D).save(f'spr/hut{k}.png')
+huts()
