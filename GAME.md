@@ -1767,3 +1767,8 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 
 - Sprity `hall0` (Pravek), `hall1` (Doba kamenná), `hall` (Doba železná). Rovnaký rozmer 205×160 a pôdorys, preto svetlá, fakle aj ťuknutie ostali. Kreslí ich `tools/art/ages.py` z pôvodného `spr/hall.png`, farby strechy sú v `paint.py`.
 - `hallIm()` vyberie sprite podľa `WORLD.age`, `hallTex()` nahradí textúru `tcS` (aj so snehom), `hallGrow()` po zavretí zvitku novej doby ukáže prestavbu. Ukážková dedina v menu (`WORLD.demo`) má vždy poslednú podobu.
+
+## Krok 249 – Chalupy rastú s dobou
+
+- Sprity `hut` (Pravek), `hut1`, `hut2`, kreslí ich `huts()` v `tools/art/ages.py`. `hutIm()` vyberá podľa `WORLD.age`, okná sú v `HUT_L`.
+- `hutsGrow()` (volá ho `hallGrow`) vymení textúry `bk_hut` a `bs_hut0–2` pod rovnakým kľúčom, vráti ich všetkým obrázkom a obnoví svetlá. V Dev World ostávajú vedľa seba podoby 1 a 2.

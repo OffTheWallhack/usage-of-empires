@@ -17,6 +17,9 @@ RF={
 'hall1':[('shingle',1.16,[(87,4),(130,30),(101,44),(88,54),(70,42)]),('shingle',1.0,[(131,28),(154,16),(160,34),(157,40)]),('shingle',.86,[(131,31),(131,68),(118,75),(102,46)]),('shingle',1.18,[(132,31),(158,42),(143,74),(132,68)]),
   ('plank',1.12,[(176,34),(176,67),(161,60),(163,50)]),('plank',.84,[(177,34),(198,55),(177,67)]),
   ('thatch',1.05,[(60,57),(75,50),(76,78),(38,94),(31,78),(48,68)]),('shingle',1.05,[(139,92),(168,79),(177,99),(146,115)])],
+# Krok 249: chalupy podľa doby
+'hut1':[('shingle',1.2,[(14,21),(43,8),(40,42),(26,48)]),('shingle',.98,[(43,8),(53,4),(77,33),(66,28),(55,46),(40,42)]),('shingle',1.1,[(30,50),(40,46),(40,53),(32,57)])],
+'hut2':[('slate',1.12,[(14,21),(43,8),(40,42),(26,48)]),('slate',.92,[(43,8),(53,4),(77,33),(66,28),(55,46),(40,42)]),('slate',1.05,[(30,50),(40,46),(40,53),(32,57)])],
 'store':[('shingle',1.12,[(80,1),(173,47),(152,45),(138,67),(100,53),(62,31)])],
 'hut':[('thatch',1.12,[(14,21),(43,8),(40,42),(26,48)]),('thatch',.92,[(43,8),(53,4),(77,33),(66,28),(55,46),(40,42)]),('thatch',1,[(30,50),(40,46),(40,53),(32,57)])],
 'b_well':[('tile',1,[(8,13),(27,1),(34,15),(18,23)])],
@@ -88,7 +91,7 @@ def simple(k,g=.8,sat=1.1,mul=1.05,tint=(1,1,1)):
     A=np.array(Image.open(f'spr/{k}.png').convert('RGBA')); a=A[...,3]>100; c=A[...,:3].astype(float); l=lum(c); f=255*np.power(l/255,g)*mul/np.maximum(l,1); o=c*f[...,None]; gl=lum(o)[...,None]
     save(k,np.clip((gl+(o-gl)*sat)*np.array(tint),0,225),a,np.zeros_like(a),64 if a.size<9000 else 160)
 if __name__=='__main__':
-    ks=[f[:-4] for f in os.listdir('spr') if f.startswith('b_') or f in('hall.png','hall0.png','hall1.png','store.png','hut.png')]
+    ks=[f[:-4] for f in os.listdir('spr') if f.startswith('b_') or f in('hall.png','hall0.png','hall1.png','store.png','hut.png','hut1.png','hut2.png')]
     for k in ks: paint(k)
     for k in ('tr_dead0','tr_dead1','tr_dead2','tr_stump0','g_d_dry1','g_d_grass1','g_d_grass2','g_d_fern1','g_d_fern2','g_d_fern3','g_d_weed','g_d_log'): simple(k)
     # Krok 244: skaly, drobnosti, polia, most a prastarý strom
