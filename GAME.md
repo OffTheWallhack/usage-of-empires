@@ -1752,3 +1752,13 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 ## Krok 245 – Hrdinu vždy vidíš
 
 - `heroSee`: stromy a budovy, ktoré zakrývajú vedeného hrdinu, majú alpha 0,38 (kontrola každých 0,14 s, len vo výreze).
+
+## Krok 246 – Osadníci, ktorých spoznáš
+
+- `settler(back, pose, f, CP, wear, tool)`: 22×24, kreslí sa 1:1 (mierka 1, deti 0,75), svetlo zľava. Nahrádza `lowChar` v AoE režime.
+- `npcLook(n)` → `oblečenie,náradie` podľa profesie, práce, stanovišťa; `npcTex` vytvorí textúru až keď ju treba (kľúč `p1F_walk0|wood,wood`). Farby v `WEAR_P`. V zime šál. Hrdina bez zmeny.
+
+## Krok 247 – Údolie je hotové
+
+- `makeVlGround` kreslí skutočnú zem (lúka, ľan, dlažba, cesty, jazero, sneh), `vlNodeTex` kryštály, ľan, zrúcaniny a truhlicu, `decorate()` les a podrast z obrázkov dediny. Rozloženie zón, uzly a odmeny sa nezmenili.
+- Na rázcestí a v údolí sa skryje karta úloh (prekrývala tlačidlo Späť).
