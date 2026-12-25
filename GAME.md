@@ -1801,3 +1801,12 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - Doby: Raný stredovek, Vrcholný stredovek, Renesancia (`AGES[].name`), v lište Vek I až III. `WORLD.age` ostáva 0 až 2.
 - `tools/art/ages.py`: `huts()` kreslí `hut0–2` (steny, okná, okenice, sudy, drevo, brečtan), `hallwalls()` mení steny hlavnej budovy a pridáva zástavy, `wonder()` vykreslí Plameň predkov (`b_wonder`). Predlohy `hut.png` a `hall.png` sa nemenia; `inject.py` vloží `hut0` ako `hut` a `hall2` ako `hall`.
 - Tieň v `sprPack()`: zo spodnej hrany spritu so sklonom 0,5 na bok, mäkký presah doprava a tmavší dotyk pri zemi. Okraj obrázka je `PAD = 6`, aby sa vľavo neodsekol.
+
+## Krok 254 – Jaskyňa, súboj a most
+
+- Tlačidlá v jaskyni a na rázcestí: pravidlo `html:not(.desk) :where(button…){position:relative}` prebíjalo `position:absolute`. Teraz má nulovú váhu (`:where` aj na začiatku).
+- `makeCaveRoom()`: dlaždice v izometrii, rady kameňov, mach, trhliny, suť, fakle z `cvTorch()`. `makeDark(96/140)`, okraj tmy .66. `fit()`: na výšku sa počíta s .72 šírky miestnosti.
+- Boj: po vyčistenom poschodí +2 srdcia (`floorClear`), východ sa neozve, kým je príšera bližšie než 130 bodov, `askFloor` ponúka poschodie hneď za každým porazeným bossom.
+- Meranie robotom (10 pokusov, poschodia 1 až 5, základná výbava): bez uhýbania 0/10, s uhnutím pri polovici útokov 6/10, pri 85 % 9/10. Pred zmenou bez uhýbania padal na 3. a 4. poschodí.
+- `firstOrder()`: prvých 5 kusov náradia a 30 dosiek ide 1,8× rýchlejšie a kováč smie vziať aj odloženú zásobu železa (`KEEP_IN` ho predtým blokoval). `PRICE.bridge` 2 (bolo 3).
+- Dvere: stavba pred vchodom chaty drevorubača ju natrvalo zablokovala a `planCutter` hľadal cestu v každom snímku (87 % výkonu). `onDoor()` také miesto nedovolí, `fixDoors()` presunie zastavaný vchod, `planCutter` bez cesty 3 s čaká.
