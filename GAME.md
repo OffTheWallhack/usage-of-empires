@@ -1810,3 +1810,12 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - Meranie robotom (10 pokusov, poschodia 1 až 5, základná výbava): bez uhýbania 0/10, s uhnutím pri polovici útokov 6/10, pri 85 % 9/10. Pred zmenou bez uhýbania padal na 3. a 4. poschodí.
 - `firstOrder()`: prvých 5 kusov náradia a 30 dosiek ide 1,8× rýchlejšie a kováč smie vziať aj odloženú zásobu železa (`KEEP_IN` ho predtým blokoval). `PRICE.bridge` 2 (bolo 3).
 - Dvere: stavba pred vchodom chaty drevorubača ju natrvalo zablokovala a `planCutter` hľadal cestu v každom snímku (87 % výkonu). `onDoor()` také miesto nedovolí, `fixDoors()` presunie zastavaný vchod, `planCutter` bez cesty 3 s čaká.
+
+## Krok 255 – Div sveta a zlato
+
+- Div sveta na 3 etapy: `WST` (podstavec, obelisk, večný oheň), `r.wp` zaplatené, `r.wb` hotové, `wHold(r)` čaká na zaplatenie, `scene.wonderPay()`. `BLD_DEF.wonder.cost` je cena prvej etapy, `full` celá. Staré stavby bez `wp` majú zaplatené všetko.
+- Nový cieľ kapitoly IV: 3 objednávky alebo obchody. Zlato bolo dovtedy neviditeľná stena: dedina ho za 100 minút vyrobila asi 6, Div chcel 90.
+- Ceny: `PRICE.wonder` 1.2 (bolo 1.5), Renesancia × 1.5 (bolo × 2), Kasárne 30 dreva a 26 kameňa v základe. `FIRST_N.weaver` 10.
+- `reachMap()` / `canReach()`: mapa dosiahnuteľných políčok od hlavnej budovy, prepočíta sa po zmene prekážok (`BV`) alebo po 10 s. `findPath` podľa nej hneď odmietne nedosiahnuteľný cieľ, `nearStore` a `fixEnt` vyberajú len dosiahnuteľné miesta.
+- `unstick(n)`: kto ostal zastavaný bez cesty von, vráti sa k ohnisku.
+- Meranie robotom (2 behy, bossovia sa rátajú ako porazení po 5 a 7 minútach): Plameň predkov po 131 a 132 minútach, predtým ani po 164.
