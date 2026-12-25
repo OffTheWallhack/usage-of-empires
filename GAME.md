@@ -1826,3 +1826,10 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `agesGrow()` pri novej dobe vymení textúry skladu a budov a postupne prekreslí cesty (30–70 ms v prehliadači na serveri).
 - Cesty: `gravel()` vo Vrcholnom stredoveku, `cobble()` v Renesancii, len vo vychodenom strede. Dlažba od hráča ostáva samostatná.
 - `storeFloor()`: podlaha pod skladom namiesto tmavého tieňa na tráve.
+
+## Krok 257 – Dedina žije
+
+- Prestávky: tabuľka `USE` (budova → texty, bublinky, nálada), `planUse()` raz za 5 až 8 minút na človeka, naraz najviac pätina dedinčanov. `n.useOk` dá +9 k nálade na 12 minút. V teste berú 4 až 5 % času, dĺžka hry sa nezmenila (134 minút).
+- Deti: `planKid()` a `KID_ACT` (naháňačka, schovávačka, zvieratá, pomáhanie, studňa). Prvé dieťa už deň po vzniku páru.
+- Prosby: `WISH`, `wishTick()`, `wishOpen()`; výkričník `ask` nad hlavou, prvá po 2,5 až 4 minútach, ďalšie po 8 až 13. `WORLD.promise` = sľúbená budova, odmena v `bldDone`.
+- Oprava: `WORLD.xp` používal hrdina (číslo) aj osadníci (objekt). Teraz `WORLD.hxp` a `WORLD.sxp`, starý záznam prevedie `xpMig()`; pokazený sa odhadne ako 5 za príšeru a 60 za bossa.
