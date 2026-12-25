@@ -1795,3 +1795,9 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - Zaseknuté stavby, 3 príčiny: (1) staviteľa si zobrala budova ako pracovníka (`lostT` po 4 s stavbu uvoľní), (2) jediný vchod bol v stĺpci, ktorý si budova sama zablokuje (`bldEnt` ho pri novej stavbe neponúkne, staré stavby si ho uvoľnia), (3) zastavaný osadník dostával stavbu stále dokola (`badW`, `failJob` ho presunie k ohňu).
 - Meranie: `scene.sys.step(t, 100)` v slučke bez kreslenia zrýchli hru, robot plní hlavné ciele.
 - Chalupy `hut1` a `hut2`: okná a dvere sú kosodĺžniky podľa sklonu steny (`win`, `door` v `tools/art/ages.py`), body svetiel v `HUT_L` sú posunuté s nimi.
+
+## Krok 253 – Nové budovy, tiene a názvy dôb
+
+- Doby: Raný stredovek, Vrcholný stredovek, Renesancia (`AGES[].name`), v lište Vek I až III. `WORLD.age` ostáva 0 až 2.
+- `tools/art/ages.py`: `huts()` kreslí `hut0–2` (steny, okná, okenice, sudy, drevo, brečtan), `hallwalls()` mení steny hlavnej budovy a pridáva zástavy, `wonder()` vykreslí Plameň predkov (`b_wonder`). Predlohy `hut.png` a `hall.png` sa nemenia; `inject.py` vloží `hut0` ako `hut` a `hall2` ako `hall`.
+- Tieň v `sprPack()`: zo spodnej hrany spritu so sklonom 0,5 na bok, mäkký presah doprava a tmavší dotyk pri zemi. Okraj obrázka je `PAD = 6`, aby sa vľavo neodsekol.
