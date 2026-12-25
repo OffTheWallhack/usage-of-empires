@@ -1794,3 +1794,4 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - Dosky: cieľ 30 (bolo 60), `sawmill.prod.every` 20 s (bolo 30). Nová hra začína so 60 drevami.
 - Zaseknuté stavby, 3 príčiny: (1) staviteľa si zobrala budova ako pracovníka (`lostT` po 4 s stavbu uvoľní), (2) jediný vchod bol v stĺpci, ktorý si budova sama zablokuje (`bldEnt` ho pri novej stavbe neponúkne, staré stavby si ho uvoľnia), (3) zastavaný osadník dostával stavbu stále dokola (`badW`, `failJob` ho presunie k ohňu).
 - Meranie: `scene.sys.step(t, 100)` v slučke bez kreslenia zrýchli hru, robot plní hlavné ciele.
+- Chalupy `hut1` a `hut2`: okná a dvere sú kosodĺžniky podľa sklonu steny (`win`, `door` v `tools/art/ages.py`), body svetiel v `HUT_L` sú posunuté s nimi.

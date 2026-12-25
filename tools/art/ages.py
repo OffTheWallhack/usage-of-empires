@@ -49,12 +49,16 @@ def huts():
     # výška nad zemou: spodná hrana steny ide v izometrii do stredu (x=40) nižšie
     base=np.where(x<40,71-(40-x)*.36,71-(x-40)*.36); z=base-y
     hx=lambda s:np.array([int(s[i:i+2],16) for i in (0,2,4)],float)
-    def door(C,cx,top,w,sh):
-        m=(abs(x-cx)<=w)&(y>=top)&(z>=1); C[m&wall]=hx('45382c')*sh; e=m&((abs(x-cx)==w)|(y==top)); C[e&wall]=hx('2c1d12'); C[(x==cx+1)&(y==top+8)&wall]=hx('c8a04a')
-    def win(C,cx,cy,w,h):
-        o=(abs(x-cx)<=w+1)&(abs(y-cy)<=h+1)&wall; C[o]=hx('3a271a'); i=(abs(x-cx)<=w)&(abs(y-cy)<=h)&wall; C[i]=hx('6f7f86'); C[i&(x==cx)]=hx('3a271a'); C[(y==cy+h+2)&(abs(x-cx)<=w+1)&wall]=hx('8a7a62')
     slope=np.where(x<40,(40-x)*.5,(x-40)*.5)           # vodorovné línie na stene stúpajú od stredného rohu
     v=np.round(y+slope).astype(int)
+    sl=lambda cx:abs(cx-40)*.5
+    # okná a dvere sú kosodĺžniky: zvislé hrany rovné, vodorovné kopírujú sklon steny (oprava po Kroku 249)
+    def door(C,cx,top,w,sh):
+        q=y+slope-(top+sl(cx)); m=(abs(x-cx)<=w)&(q>=0)&(z>=1)&wall; C[m]=hx('45382c')*sh; C[m&((x-cx)%2==0)]*=.86
+        C[m&((abs(x-cx)==w)|(q<1))]=hx('2c1d12'); C[(x==cx+1)&(abs(q-8)<.6)&wall]=hx('c8a04a')
+    def win(C,cx,cy,w,h):
+        q=y+slope-(cy+sl(cx)); o=(abs(x-cx)<=w+1)&(q>=-h-1)&(q<h+1.6)&wall; C[o]=hx('3a271a'); g=(abs(x-cx)<=w)&(q>=-h)&(q<h+.6)&wall
+        C[g]=hx('6f7f86'); C[g&(q<-h+1.2)]=hx('55646c'); C[g&(x==cx)]=hx('3a271a'); C[(q>=h+1.6)&(q<h+2.6)&(abs(x-cx)<=w+2)&wall]=hx('9a8a6c')
     for k in (1,2):
         C=O[...,:3].astype(float).copy(); lit=np.where(x<40,.86,1.06)
         if k==1:                                        # dosky: teplé svetlé drevo, vodorovné škáry
@@ -70,7 +74,7 @@ def huts():
         b((abs(x-40)<=1)|(abs(x-5)<=0)|(abs(x-74)<=0))
         if k==2:
             b((z>=13)&(z<15)); b((abs(x-14)<=0)&(z>14)); b((abs(x-24)<=0)&(z>14)); b((abs(x-58)<=0)&(z>14)); b((abs(x-67)<=0)&(z>14)); b((abs((x-58)*1.6-(y-36))<1.2)&(x>58)&(x<67)&(z>14)); b((abs((14-x)*1.5-(y-36))<1.2)&(x<14)&(z>14))
-        door(C,31,56,3,1.); win(C,13,45,2,2); win(C,47,54,2,2); win(C,62 if k==1 else 63,47,1,2)
+        door(C,31,55,3,1.); win(C,15,46,3,2); win(C,48,53,3,2); win(C,63,46,2,2)
         eave=wall&np.roll(roof|edge,1,0); C[eave]*=.55; C[wall&np.roll(roof|edge,2,0)&~eave]*=.78   # tieň pod odkvapom
         D=O.copy(); D[...,:3]=C.clip(0,255).astype(np.uint8)
         # pôvodné porasty a kamene pri zemi ostanú (mimo stien), nech dom nesedí na holej hrane
