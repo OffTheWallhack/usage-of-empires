@@ -50,8 +50,15 @@ def ramp(r,v):
     n=len(r)-1; q=np.clip(v,0,1)*n; i=np.minimum(q.astype(int),n-1); f=(q-i)[...,None]
     return r[i]*(1-f)+r[i+1]*f
 RF['hut0']=RF['hut']; RF['hall2']=RF['hall']   # Krok 253: nové kresby; pôvodné hut.png a hall.png ostávajú ako predloha
-def paint(k,ncol=88):
-    im=Image.open(f'spr/{k}.png').convert('RGBA'); A=np.array(im); W,H=im.size; a=A[...,3]>100; c=A[...,:3].astype(float); l=lum(c)
+# Krok 256: ďalšie budovy podľa doby. 'kľúč': základná kresba a materiál strechy pre dobu 0/1/2 (None = základná kresba sa hodí)
+AGE={'b_well':('thatch','shingle',None),'b_bakery':(None,'shingle',None),'store':('thatch',None,'slate'),'b_depot':('thatch',None,'slate'),'b_granary':('thatch',None,'slate'),
+ 'b_outpost':('thatch',None,'slate'),'b_minerhut':('thatch','shingle',None),'b_gatherhut':(None,'shingle','slate'),'b_sawmill':('thatch',None,'slate')}
+def strands(W,H,seed):   # došky: jemné steblá po spáde, každých 7 bodov odstrihnutý rad
+    r=np.random.default_rng(seed); q=lambda sx,sy:np.kron(r.random((H//sy+2,W//sx+2)),np.ones((sy,sx)))[:H,:W]
+    y,x=np.mgrid[0:H,0:W]; row=(y+x//2+(q(5,40)*3).astype(int))%8
+    return .52+(q(1,5)-.5)*.34+(q(3,8)-.5)*.16-np.where(row==0,.26,np.where(row==1,-.10,0))
+def paint(k,ncol=88,age=None,mt=None):
+    src=k; im=Image.open(f'spr/{k}.png').convert('RGBA'); A=np.array(im); W,H=im.size; a=A[...,3]>100; c=A[...,:3].astype(float); l=lum(c)
     mx=c.max(-1); mn=c.min(-1); sat=(mx-mn)/np.maximum(mx,1)
     out=c.copy(); mask=np.zeros((H,W),bool)
     # steny: zdvihnúť tiene, omietka krémová, kameň chladnejší, drevo teplejšie
@@ -61,13 +68,18 @@ def paint(k,ncol=88):
     out=np.where(stone,gl+(out-gl)*.8+np.array([-1,0,4.]),out)
     out=np.where(wood,gl+(out-gl)*1.08+np.array([2,0,-2.]),out)
     out=np.where(plast,out*.55+(gl*np.array([1.08,1.0,.82]))*.45,out)
+    if age==0: out=np.where((~stone),(gl+(out-gl)*.78)*np.array([1.0,.98,.92]),out*np.array([.90,.95,.84]))   # surové drevo, kameň s machom
+    if age==2: out=np.where(stone|plast,(gl+(out-gl)*.7)*np.array([1.12,1.11,1.10]),out*np.array([.90,.88,.88]))   # čistý kameň, tmavé morené drevo
     for mat,pl,poly in RF.get(k,[]):
+        if mt: mat=mt
         m=Image.new('L',(W,H),0); ImageDraw.Draw(m).polygon(poly,fill=255); m=(np.array(m)>0)&a
         if k=='b_stable': m&=l>22
         if m.sum()<5: continue
         p5,p50,p95=np.percentile(l[m],[4,50,97]); v=np.where(l<p50,.44*(l-p5)/max(1,p50-p5),.44+.36*(l-p50)/max(1,p95-p50))
         ys,xs=np.nonzero(m); y0,y1=ys.min(),ys.max(); yy=np.mgrid[0:H,0:W][0]
         v=(.10+.90*np.clip(v,0,1.15))*pl+(.5-(yy-y0)/max(1,y1-y0))*.13        # hrebeň svetlejší, odkvap tmavší
+        if mt=='thatch': v=v*.30+strands(W,H,7)*pl*.70
+        if k=='b_gatherhut' and mt: Y,X=np.mgrid[0:H,0:W]; e=Y+X//2; rw=e//5; v=.46+(v-.5)*.35-np.where(e%5==0,.20,np.where(e%5==1,-.08,0))-np.where((X+rw%2*3)%6==0,.10,0)   # hladké došky dostanú rady škridiel
         # jednotlivé škridly/došky sa jemne líšia (súvislé fľaky, nie šum)
         rng=np.random.default_rng(len(k)*7+W); q=np.kron(rng.random((H//3+1,W//5+1)),np.ones((3,5)))[:H,:W]; v+=(q-.5)*.085
         new=ramp(M[mat],v); nl=lum(new)[...,None]; new=nl+(new-nl)*{'slate':.72,'blue':.66,'red':.74,'tile':.84,'thatch':.76,'moss':.72}.get(mat,.9); keep=.12; new=new*(1-keep)+out*keep
@@ -79,7 +91,7 @@ def paint(k,ncol=88):
     if k!='b_sails':
         bot=np.where(a.any(0),H-1-np.argmax(a[::-1],0),0); yy=np.mgrid[0:H,0:W][0]; d=bot[None,:]-yy; ao=np.where((d>=0)&(d<5),.80+.04*d,1.); out*=ao[...,None]
     out=np.clip(out,0,255); lum2=lum(out)[...,None]; out=np.clip(out,0,226)
-    save(k,out,a,mask,ncol)
+    save(k if age is None else f'{k}@{age}',out,a,mask,ncol)
 def save(k,out,a,mask,ncol):
     """paletové PNG (menší súbor); pixely strechy majú alfu 252 – podľa nej sa kladie sneh"""
     H,W=a.shape; idx=np.zeros((H,W),np.uint8); pal=[(0,0,0)]; al=[0]; o=out.round().astype(np.uint8)
@@ -94,6 +106,9 @@ def simple(k,g=.8,sat=1.1,mul=1.05,tint=(1,1,1)):
 if __name__=='__main__':
     ks=[f[:-4] for f in os.listdir('spr') if f.startswith('b_') or f in('hall0.png','hall1.png','hall2.png','store.png','hut0.png','hut1.png','hut2.png')]
     for k in ks: paint(k)
+    for k,m in AGE.items():
+        for i,mt in enumerate(m):
+            if mt: paint(k,88,i,mt)
     for k in ('tr_dead0','tr_dead1','tr_dead2','tr_stump0','g_d_dry1','g_d_grass1','g_d_grass2','g_d_fern1','g_d_fern2','g_d_fern3','g_d_weed','g_d_log'): simple(k)
     # Krok 244: skaly, drobnosti, polia, most a prastarý strom
     for k in ('g_ore','g_oreDone','p_gold','r_rock1','r_rock2','r_rock3','g_d_rock1','g_d_rock2'): simple(k,.66,.85,1.0)

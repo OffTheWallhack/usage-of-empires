@@ -1819,3 +1819,10 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `reachMap()` / `canReach()`: mapa dosiahnuteľných políčok od hlavnej budovy, prepočíta sa po zmene prekážok (`BV`) alebo po 10 s. `findPath` podľa nej hneď odmietne nedosiahnuteľný cieľ, `nearStore` a `fixEnt` vyberajú len dosiahnuteľné miesta.
 - `unstick(n)`: kto ostal zastavaný bez cesty von, vráti sa k ohnisku.
 - Meranie robotom (2 behy, bossovia sa rátajú ako porazení po 5 a 7 minútach): Plameň predkov po 131 a 132 minútach, predtým ani po 164.
+
+## Krok 256 – Celá dedina starne s dobou
+
+- Kresby budov podľa doby: kľúč `b_xxx@0|1|2` a `store@0|2`, vyberá `ageSpr()`, chýbajúca doba = základná kresba. Maľuje ich `tools/art/paint.py` (tabuľka `AGE`), strecha sa zapisuje s alfou 252 kvôli snehu.
+- `agesGrow()` pri novej dobe vymení textúry skladu a budov a postupne prekreslí cesty (30–70 ms v prehliadači na serveri).
+- Cesty: `gravel()` vo Vrcholnom stredoveku, `cobble()` v Renesancii, len vo vychodenom strede. Dlažba od hráča ostáva samostatná.
+- `storeFloor()`: podlaha pod skladom namiesto tmavého tieňa na tráve.
