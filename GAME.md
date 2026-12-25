@@ -1787,3 +1787,17 @@ Mierka (1. kolo, osadník ≈ 18 px ≈ 1,75 m):
 - `TUT[].in` = čo sa spraví na začiatku kroku, `tutFree()` pustí hrdinu, `tutLook()` posunie kameru. Počas návodu je karta cieľa skrytá (`body.tuton`).
 - Karta `#qCard`: hlavný cieľ + `gSub` (ako na to). V I. kapitole bez vedľajších úloh, potom 2 najbližšie k splneniu. Keď je stavba cieľa položená, `siteOn()` ukáže, že treba len počkať alebo poslať hrdinu.
 - Číslo na Úlohách = kroky do konca kapitoly. Nová dedina (I. kapitola) pracuje aj na Štedrý večer.
+
+## Krok 252 – Menej čakania
+
+- `goalNeed()` = suroviny, ktoré chýbajú na hlavný cieľ. `autoWork` im dáva +200, ak má dedina aspoň 2 jedlá na človeka (hviezdička hráča má stále 400).
+- Dosky: cieľ 30 (bolo 60), `sawmill.prod.every` 20 s (bolo 30). Nová hra začína so 60 drevami.
+- Zaseknuté stavby, 3 príčiny: (1) staviteľa si zobrala budova ako pracovníka (`lostT` po 4 s stavbu uvoľní), (2) jediný vchod bol v stĺpci, ktorý si budova sama zablokuje (`bldEnt` ho pri novej stavbe neponúkne, staré stavby si ho uvoľnia), (3) zastavaný osadník dostával stavbu stále dokola (`badW`, `failJob` ho presunie k ohňu).
+- Meranie: `scene.sys.step(t, 100)` v slučke bez kreslenia zrýchli hru, robot plní hlavné ciele.
+- Chalupy `hut1` a `hut2`: okná a dvere sú kosodĺžniky podľa sklonu steny (`win`, `door` v `tools/art/ages.py`), body svetiel v `HUT_L` sú posunuté s nimi.
+
+## Krok 253 – Nové budovy, tiene a názvy dôb
+
+- Doby: Raný stredovek, Vrcholný stredovek, Renesancia (`AGES[].name`), v lište Vek I až III. `WORLD.age` ostáva 0 až 2.
+- `tools/art/ages.py`: `huts()` kreslí `hut0–2` (steny, okná, okenice, sudy, drevo, brečtan), `hallwalls()` mení steny hlavnej budovy a pridáva zástavy, `wonder()` vykreslí Plameň predkov (`b_wonder`). Predlohy `hut.png` a `hall.png` sa nemenia; `inject.py` vloží `hut0` ako `hut` a `hall2` ako `hall`.
+- Tieň v `sprPack()`: zo spodnej hrany spritu so sklonom 0,5 na bok, mäkký presah doprava a tmavší dotyk pri zemi. Okraj obrázka je `PAD = 6`, aby sa vľavo neodsekol.

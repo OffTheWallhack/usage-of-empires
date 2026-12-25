@@ -49,6 +49,7 @@ def lum(a): return a[...,0]*.3+a[...,1]*.59+a[...,2]*.11
 def ramp(r,v):
     n=len(r)-1; q=np.clip(v,0,1)*n; i=np.minimum(q.astype(int),n-1); f=(q-i)[...,None]
     return r[i]*(1-f)+r[i+1]*f
+RF['hut0']=RF['hut']; RF['hall2']=RF['hall']   # Krok 253: nové kresby; pôvodné hut.png a hall.png ostávajú ako predloha
 def paint(k,ncol=88):
     im=Image.open(f'spr/{k}.png').convert('RGBA'); A=np.array(im); W,H=im.size; a=A[...,3]>100; c=A[...,:3].astype(float); l=lum(c)
     mx=c.max(-1); mn=c.min(-1); sat=(mx-mn)/np.maximum(mx,1)
@@ -91,7 +92,7 @@ def simple(k,g=.8,sat=1.1,mul=1.05,tint=(1,1,1)):
     A=np.array(Image.open(f'spr/{k}.png').convert('RGBA')); a=A[...,3]>100; c=A[...,:3].astype(float); l=lum(c); f=255*np.power(l/255,g)*mul/np.maximum(l,1); o=c*f[...,None]; gl=lum(o)[...,None]
     save(k,np.clip((gl+(o-gl)*sat)*np.array(tint),0,225),a,np.zeros_like(a),64 if a.size<9000 else 160)
 if __name__=='__main__':
-    ks=[f[:-4] for f in os.listdir('spr') if f.startswith('b_') or f in('hall.png','hall0.png','hall1.png','store.png','hut.png','hut1.png','hut2.png')]
+    ks=[f[:-4] for f in os.listdir('spr') if f.startswith('b_') or f in('hall0.png','hall1.png','hall2.png','store.png','hut0.png','hut1.png','hut2.png')]
     for k in ks: paint(k)
     for k in ('tr_dead0','tr_dead1','tr_dead2','tr_stump0','g_d_dry1','g_d_grass1','g_d_grass2','g_d_fern1','g_d_fern2','g_d_fern3','g_d_weed','g_d_log'): simple(k)
     # Krok 244: skaly, drobnosti, polia, most a prastarý strom
